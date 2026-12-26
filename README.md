@@ -116,6 +116,10 @@ Both engines implement the same pipeline:
 - Calibration against published Census/PLFS/NFHS summary tables and back-testing
   against a past scheme are the top roadmap items.
 
+## Demo video
+
+[Watch the demo video](docs/uraikal-demo.mp4) — full walkthrough with voiceover and subtitles.
+
 ## 60-second demo script
 
 1. Open `index.html`. "This is Uraikal — test the scheme before it tests the people."
