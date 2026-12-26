@@ -1,0 +1,2386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uraikal (உரைகல்) — India's Touchstone for Welfare Policy</title>
+<style>
+  :root {
+    --bg: #f4f2ec;
+    --surface: #ffffff;
+    --surface-2: #faf9f5;
+    --border: #e0ddd3;
+    --border-strong: #c9c4b6;
+    --ink: #111c2d;
+    --ink-2: #3b495e;
+    --muted: #647084;
+    --gold: #b45309;
+    --gold-bright: #d97706;
+    --gold-soft: #fef3c7;
+    --gold-border: #e5b84b;
+    --teal: #0f766e;
+    --teal-soft: #e6f5f3;
+    --indigo: #4338ca;
+    --indigo-soft: #eef2ff;
+    --crimson: #b91c1c;
+    --crimson-soft: #fee2e2;
+    --green: #15803d;
+    --green-soft: #dcfce7;
+    --navy: #0f1b2d;
+    --navy-2: #1a2a44;
+    --shadow-sm: 0 1px 2px rgba(17, 28, 45, 0.05);
+    --shadow-md: 0 8px 24px rgba(17, 28, 45, 0.10);
+    --radius: 10px;
+    --radius-sm: 7px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-tamil: "Tamil Sangam MN", "Noto Sans Tamil", "Nirmala UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 13.5px; line-height: 1.45; }
+  .num { font-variant-numeric: tabular-nums; }
+  button, select, input { font-family: inherit; }
+
+  /* Masthead */
+  .masthead {
+    background: linear-gradient(135deg, var(--navy) 0%, #16243b 100%);
+    color: #fff;
+    border-bottom: 3px solid var(--gold-bright);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 2px 10px rgba(15, 27, 45, 0.18);
+  }
+  .masthead-inner {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; min-width: 240px; }
+  .brand-mark { width: 38px; height: 38px; flex: 0 0 auto; }
+  .brand-title { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; }
+  .brand-title h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+  .brand-tamil { font-family: var(--font-tamil); color: #f6c25b; font-size: 15.5px; font-weight: 600; }
+  .brand-tag { font-size: 11.5px; color: #cbd5e1; margin-top: 1px; }
+
+  .masthead-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .synth-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    color: #fde68a;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .mode-switch {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    padding: 2px;
+  }
+  .mode-switch button {
+    border: 0;
+    background: transparent;
+    color: #cbd5e1;
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .mode-switch button.active { background: #fff; color: var(--navy); box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .btn-gold { background: var(--gold-bright); color: #111827; }
+  .btn-gold:hover { background: #f59e0b; }
+  .btn-ghost-dark { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.18); color: #f8fafc; }
+  .btn-ghost-dark:hover { background: rgba(255,255,255,0.16); }
+  .btn-outline { background: var(--surface); border-color: var(--border-strong); color: var(--ink); }
+  .btn-outline:hover { background: var(--surface-2); border-color: var(--ink-2); }
+  .btn-xs { padding: 3px 8px; font-size: 11px; border-radius: 5px; }
+
+  /* Disclaimer strip */
+  .notice-strip {
+    background: var(--gold-soft);
+    border-bottom: 1px solid var(--gold-border);
+    color: #78350f;
+    font-size: 11.5px;
+  }
+  .notice-inner {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 5px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: nowrap;
+  }
+  .notice-badges { display: flex; align-items: center; gap: 7px; flex-wrap: nowrap; flex: 0 0 auto; }
+  @media (max-width: 1080px) {
+    .notice-inner, .notice-badges { flex-wrap: wrap; }
+  }
+  .scope-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #fff;
+    border: 1px solid var(--gold-border);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .scope-chip button {
+    border: 0; background: transparent; color: var(--crimson); cursor: pointer;
+    font-weight: 700; padding: 0 2px; font-size: 12px; line-height: 1;
+  }
+
+  /* Main layout */
+  .workspace {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 14px 18px 28px;
+    display: grid;
+    grid-template-columns: 336px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+
+  /* Left Policy Lab Rail */
+  .rail {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 13px;
+    position: sticky;
+    top: 74px;
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+  }
+  .rail-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  .rail-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink); }
+
+  .scheme-tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px;
+  }
+  .scheme-tab {
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    border-radius: 8px;
+    padding: 7px 8px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .scheme-tab .st-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); display: flex; align-items: center; gap: 5px; }
+  .scheme-tab .st-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .scheme-tab .st-name { font-size: 11.5px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .scheme-tab.active-a { border-color: var(--teal); background: var(--teal-soft); }
+  .scheme-tab.active-a .st-label { color: var(--teal); }
+  .scheme-tab.active-b { border-color: var(--indigo); background: var(--indigo-soft); }
+  .scheme-tab.active-b .st-label { color: var(--indigo); }
+
+  .compare-rail-tools { display: flex; gap: 6px; margin-bottom: 10px; }
+  .compare-rail-tools button { flex: 1; }
+
+  .field { margin-bottom: 11px; }
+  .field-label {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 11.5px; font-weight: 600; color: var(--ink-2); margin-bottom: 4px;
+  }
+  .field-val {
+    font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 4px; padding: 1px 6px; font-size: 11px;
+  }
+  .field-val.accent-a { color: var(--teal); border-color: #99d5cf; background: var(--teal-soft); }
+  .field-val.accent-b { color: var(--indigo); border-color: #c7d2fe; background: var(--indigo-soft); }
+  .section-div {
+    font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em;
+    color: var(--muted); margin: 13px 0 7px; padding-top: 9px; border-top: 1px solid var(--border);
+  }
+  .text-input, .select-input {
+    width: 100%;
+    padding: 6px 9px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    color: var(--ink);
+    font-size: 12.5px;
+  }
+  .text-input:focus, .select-input:focus { outline: 2px solid rgba(15, 118, 110, 0.25); border-color: var(--teal); }
+
+  .pill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .pill-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--ink-2);
+    border-radius: 6px;
+    padding: 6px 7px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.12s ease;
+  }
+  .pill-btn:hover { border-color: var(--border-strong); background: #fff; }
+  .pill-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .editing-b .pill-btn.active { background: var(--indigo); border-color: var(--indigo); }
+
+  .seg-3 { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface-2); border: 1px solid var(--border); border-radius: 7px; padding: 2px; gap: 2px; }
+  .seg-3 button { border: 0; background: transparent; color: var(--ink-2); padding: 5px 4px; font-size: 11.5px; font-weight: 600; border-radius: 5px; cursor: pointer; }
+  .seg-3 button.active { background: var(--teal); color: #fff; }
+  .editing-b .seg-3 button.active { background: var(--indigo); }
+
+  input[type="range"] {
+    width: 100%; margin: 2px 0 0; accent-color: var(--teal); cursor: pointer; height: 18px;
+  }
+  .editing-b input[type="range"] { accent-color: var(--indigo); }
+  .range-ends { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); }
+  .age-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .check-row { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--ink-2); margin-top: 3px; cursor: pointer; }
+  .hint { font-size: 10.5px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+  .seed-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: center; }
+
+  /* Right Main Canvas */
+  .canvas { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 13px 15px;
+  }
+  .card-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 10px; flex-wrap: wrap;
+  }
+  .card-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.055em; color: var(--ink); display: flex; align-items: center; gap: 7px; }
+  .card-sub { font-size: 11px; color: var(--muted); }
+
+  /* KPI Strip */
+  .kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 3.5px solid var(--teal);
+    border-radius: var(--radius);
+    padding: 11px 12px;
+    box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column; gap: 3px; min-width: 0;
+  }
+  .kpi.warn { border-top-color: var(--crimson); }
+  .kpi.gold { border-top-color: var(--gold-bright); }
+  .kpi.indigo { border-top-color: var(--indigo); }
+  .kpi-lbl { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.045em; color: var(--muted); }
+  .kpi-val { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.15; }
+  .kpi-sub { font-size: 11px; color: var(--ink-2); }
+  .kpi-delta {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 5px;
+    width: fit-content; margin-top: 2px;
+  }
+  .d-good { background: var(--green-soft); color: var(--green); }
+  .d-bad { background: var(--crimson-soft); color: var(--crimson); }
+  .d-neu { background: var(--indigo-soft); color: var(--indigo); }
+
+  /* Compare Head-to-Head Card */
+  .compare-card {
+    border: 1px solid #c7d2fe;
+    background: linear-gradient(180deg, #f8faff 0%, #ffffff 100%);
+  }
+  .cmp-badges { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin-bottom: 10px; }
+  .cmp-box {
+    border-radius: 8px; padding: 8px 11px; font-size: 11.5px; border: 1px solid var(--border);
+    background: #fff;
+  }
+  .cmp-box.a { border-left: 4px solid var(--teal); }
+  .cmp-box.b { border-left: 4px solid var(--indigo); }
+  .cmp-box .cb-title { font-weight: 800; font-size: 12.5px; color: var(--ink); }
+  .cmp-box .cb-meta { color: var(--muted); font-size: 10.8px; margin-top: 1px; }
+  .cmp-vs { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .overlap-bar {
+    height: 22px; border-radius: 6px; overflow: hidden; display: flex; background: #e5e7eb; margin: 6px 0;
+  }
+  .ov-seg { height: 100%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: #fff; overflow: hidden; white-space: nowrap; transition: width 0.25s ease; }
+  .ov-both { background: #334155; }
+  .ov-a { background: var(--teal); }
+  .ov-b { background: var(--indigo); }
+  .ov-none { background: #cbd5e1; color: #334155; }
+  .overlap-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11px; color: var(--ink-2); }
+  .legend-dot { width: 9px; height: 9px; border-radius: 2px; display: inline-block; margin-right: 4px; vertical-align: middle; }
+  .verdict-line {
+    margin-top: 8px; padding: 7px 10px; border-radius: 6px;
+    background: #eef2ff; border: 1px solid #c7d2fe; font-size: 11.5px; color: #1e1b4b;
+  }
+
+  /* Visual Grid: Map + Charts */
+  .visual-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 14px; }
+
+  .map-wrap { position: relative; }
+  .map-svg { width: 100%; height: auto; display: block; max-height: 410px; }
+  .tile-g { cursor: pointer; }
+  .tile-rect { transition: stroke-width 0.12s ease, opacity 0.15s ease; }
+  .tile-g:hover .tile-rect { stroke: var(--navy); stroke-width: 2.2; }
+  .tile-g.selected .tile-rect { stroke: var(--gold-bright); stroke-width: 3; }
+  .map-legend {
+    display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 10.5px; color: var(--muted);
+  }
+  .legend-ramp { flex: 1; height: 9px; border-radius: 999px; border: 1px solid var(--border); }
+
+  /* Floating tooltip */
+  .tooltip {
+    position: fixed;
+    pointer-events: none;
+    z-index: 90;
+    background: rgba(15, 27, 45, 0.96);
+    color: #f8fafc;
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 11.5px;
+    line-height: 1.4;
+    box-shadow: var(--shadow-md);
+    min-width: 210px;
+    max-width: 270px;
+    display: none;
+  }
+  .tooltip .tt-head { font-weight: 800; font-size: 12.5px; margin-bottom: 3px; display: flex; justify-content: space-between; gap: 8px; }
+  .tooltip .tt-tag { font-size: 9.5px; text-transform: uppercase; background: rgba(255,255,255,0.16); padding: 1px 5px; border-radius: 4px; color: #fde68a; }
+  .tooltip .tt-row { display: flex; justify-content: space-between; gap: 10px; font-variant-numeric: tabular-nums; }
+  .tooltip .tt-row span:first-child { color: #cbd5e1; }
+  .tooltip .tt-foot { margin-top: 4px; padding-top: 4px; border-top: 1px solid rgba(255,255,255,0.15); font-size: 10px; color: #94a3b8; }
+
+  /* Chart Tabs */
+  .tab-bar { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 7px; padding: 2px; gap: 2px; }
+  .tab-bar button {
+    border: 0; background: transparent; color: var(--ink-2);
+    padding: 4px 9px; font-size: 11px; font-weight: 700; border-radius: 5px; cursor: pointer;
+  }
+  .tab-bar button.active { background: var(--navy); color: #fff; }
+  .chart-box { min-height: 280px; display: flex; flex-direction: column; justify-content: center; }
+  .chart-note { font-size: 11px; color: var(--muted); margin-top: 8px; border-top: 1px solid var(--border); padding-top: 6px; }
+
+  /* Diagnostics Strip */
+  .diag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 9px; }
+  .diag-item {
+    border: 1px solid var(--border);
+    border-left: 3.5px solid var(--teal);
+    background: var(--surface-2);
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-size: 11.5px;
+  }
+  .diag-item.warn { border-left-color: var(--crimson); background: #fef7f7; }
+  .diag-item.good { border-left-color: var(--green); background: #f4fbf6; }
+  .diag-item.info { border-left-color: var(--indigo); background: #f5f7ff; }
+  .diag-item b { display: block; font-size: 11.5px; margin-bottom: 2px; color: var(--ink); }
+
+  /* Table */
+  .table-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .table-controls input { width: 190px; padding: 5px 8px; font-size: 12px; }
+  .table-controls select { width: 135px; padding: 5px 8px; font-size: 12px; }
+  .table-wrap { overflow-x: auto; max-height: 410px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
+  table.data-table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+  table.data-table thead th {
+    position: sticky; top: 0; background: #f1efe9; color: var(--ink);
+    font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+    padding: 8px 9px; border-bottom: 1.5px solid var(--border-strong);
+    text-align: right; cursor: pointer; white-space: nowrap; user-select: none;
+  }
+  table.data-table thead th.left { text-align: left; }
+  table.data-table thead th:hover { background: #e8e4da; }
+  table.data-table thead th .sort-ind { margin-left: 3px; color: var(--gold); }
+  table.data-table tbody tr { border-bottom: 1px solid #eceae3; cursor: pointer; }
+  table.data-table tbody tr:hover { background: #f8f6f0; }
+  table.data-table tbody tr.selected { background: #fef3c7; }
+  table.data-table tbody td { padding: 6.5px 9px; text-align: right; white-space: nowrap; }
+  table.data-table tbody td.left { text-align: left; }
+  .ut-badge {
+    font-size: 9px; font-weight: 700; text-transform: uppercase;
+    padding: 1px 4px; border-radius: 3px; background: #e2e8f0; color: #334155; margin-left: 4px;
+  }
+  .bar-inline { display: inline-block; width: 42px; height: 6px; border-radius: 999px; background: #e5e7eb; vertical-align: middle; margin-right: 5px; overflow: hidden; }
+  .bar-inline > span { display: block; height: 100%; background: var(--teal); }
+
+  /* Methodology details */
+  details.meth {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  details.meth summary { cursor: pointer; font-weight: 700; color: var(--ink); font-size: 12.5px; }
+  .meth-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .meth-grid h4 { margin: 0 0 4px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gold); }
+  .meth-grid p, .meth-grid li { font-size: 11.5px; margin: 0 0 4px; }
+  .meth-grid ul { margin: 0 0 0 16px; padding: 0; }
+  .meth-code { font-family: var(--font-mono); font-size: 10.5px; background: var(--surface-2); border: 1px solid var(--border); padding: 4px 7px; border-radius: 5px; display: block; margin-top: 4px; color: var(--ink); }
+
+  /* Modal & Printable One-Page Policy Brief */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 27, 45, 0.62);
+    z-index: 100; display: none; align-items: flex-start; justify-content: center;
+    padding: 18px; overflow-y: auto;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-panel {
+    width: 100%; max-width: 820px; background: var(--bg);
+    border-radius: 12px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); overflow: hidden;
+  }
+  .modal-bar {
+    background: var(--navy); color: #fff; padding: 10px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .modal-bar-title { font-weight: 700; font-size: 13px; }
+  .modal-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+  .brief-preview-wrap { padding: 16px; display: flex; justify-content: center; }
+
+  .brief-sheet {
+    width: 100%; max-width: 790px; background: #fff; color: #0f172a;
+    border: 1px solid #cbd5e1; padding: 20px 22px; font-size: 10.8px; line-height: 1.38;
+    box-shadow: var(--shadow-md);
+  }
+  .brief-sheet header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-bottom: 3px solid #b45309; padding-bottom: 7px; margin-bottom: 8px;
+  }
+  .brief-sheet h2.bs-title { font-size: 19px; margin: 0; color: #0f1b2d; letter-spacing: -0.02em; }
+  .brief-sheet .bs-tamil { font-family: var(--font-tamil); color: #b45309; font-size: 15px; font-weight: 600; }
+  .brief-sheet .bs-tag { font-size: 10.5px; color: #475569; margin-top: 2px; }
+  .brief-sheet .bs-meta { text-align: right; font-size: 9px; color: #475569; }
+  .brief-sheet .bs-banner {
+    background: #fef3c7; border: 1px solid #d97706; color: #78350f;
+    padding: 4px 8px; border-radius: 4px; font-size: 9.2px; font-weight: 700; margin-bottom: 8px;
+  }
+  .brief-sheet .bs-kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 8px; }
+  .brief-sheet .bs-kpi { border: 1px solid #cbd5e1; border-top: 3px solid #0f766e; border-radius: 4px; padding: 5px 7px; }
+  .brief-sheet .bs-kpi.warn { border-top-color: #b91c1c; }
+  .brief-sheet .bs-kpi.gold { border-top-color: #b45309; }
+  .brief-sheet .bs-kpi .lbl { font-size: 8px; text-transform: uppercase; letter-spacing: 0.04em; color: #475569; font-weight: 700; }
+  .brief-sheet .bs-kpi .val { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; margin: 1px 0; }
+  .brief-sheet .bs-kpi .sub { font-size: 8px; color: #64748b; }
+  .brief-sheet .bs-card { border: 1px solid #e2e8f0; border-radius: 4px; padding: 6px 8px; margin-bottom: 7px; }
+  .brief-sheet h3 { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.05em; color: #0f1b2d; margin: 0 0 4px; border-bottom: 1px solid #e2e8f0; padding-bottom: 2px; }
+  .brief-sheet table { width: 100%; border-collapse: collapse; font-size: 9.2px; font-variant-numeric: tabular-nums; }
+  .brief-sheet th, .brief-sheet td { padding: 2.5px 4px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  .brief-sheet th { background: #f8fafc; font-weight: 700; }
+  .brief-sheet .bs-grid2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 7px; margin-bottom: 7px; }
+  .brief-sheet ul { margin: 3px 0 0 14px; padding: 0; font-size: 9.5px; }
+  .brief-sheet li { margin-bottom: 2px; }
+  .brief-sheet footer {
+    border-top: 1px solid #cbd5e1; padding-top: 4px; margin-top: 5px;
+    font-size: 8px; color: #475569; display: flex; justify-content: space-between; gap: 10px;
+  }
+
+  /* Responsive */
+  @media (max-width: 1180px) {
+    .workspace { grid-template-columns: 1fr; }
+    .rail { position: static; max-height: none; }
+    .visual-grid { grid-template-columns: 1fr; }
+    .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cmp-badges { grid-template-columns: 1fr; }
+    .cmp-vs { text-align: center; }
+  }
+
+  /* Hidden print container for Cmd+P even if modal closed */
+  #print-root { display: none; }
+
+  @media print {
+    @page { size: A4 portrait; margin: 9mm; }
+    body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .masthead, .notice-strip, .workspace, .tooltip, .modal-backdrop { display: none !important; }
+    #print-root { display: block !important; }
+    #print-root .brief-sheet { border: 0; box-shadow: none; padding: 0; max-width: none; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <!-- Inline SVG Touchstone emblem (gold test-streak on dark slate stone) -->
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="2" y="2" width="36" height="36" rx="9" fill="#1e293b" stroke="#d97706" stroke-width="1.6"/>
+        <path d="M9 26 L16 11 L30 13 L31 24 L21 30 Z" fill="#0f172a" stroke="#475569" stroke-width="1.2"/>
+        <path d="M12 24 C17 22, 22 18, 28 16" stroke="#fbbf24" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+        <path d="M14 27 C19 25, 24 22, 28 20" stroke="#0f766e" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.9"/>
+      </svg>
+      <div>
+        <div class="brand-title">
+          <h1>Uraikal</h1>
+          <span class="brand-tamil">உரைகல்</span>
+        </div>
+        <div class="brand-tag">Test the scheme before it tests the people.</div>
+      </div>
+    </div>
+
+    <div class="masthead-controls">
+      <span class="synth-pill" title="Zero PII. Illustrative synthetic simulation — not official statistics.">● Synthetic · Illustrative Data</span>
+      <div class="mode-switch" role="tablist" aria-label="Simulation Mode">
+        <button id="mode-single-btn" class="active" type="button">Single Scheme</button>
+        <button id="mode-compare-btn" type="button">Compare A vs B</button>
+      </div>
+      <button id="open-brief-btn" class="btn btn-gold" type="button">Policy Brief</button>
+      <button id="export-csv-btn" class="btn btn-ghost-dark" type="button">CSV</button>
+      <button id="export-json-btn" class="btn btn-ghost-dark" type="button">JSON</button>
+    </div>
+  </div>
+</header>
+
+<div class="notice-strip">
+  <div class="notice-inner">
+    <div>
+      <strong>Illustrative Only:</strong> <span id="cohort-summary" class="num">60,000</span> synthetic adults (18–85) across 36 states/UTs — zero PII, <strong>not official Census/MoSPI/SECC stats</strong>. Prior art: <em>BharatSim</em> (Ashoka Univ. + Thoughtworks).
+    </div>
+    <div class="notice-badges">
+      <span id="scope-pill" class="scope-chip">Scope: All India (36)</span>
+      <span id="seed-pill" class="scope-chip num">Seed #2026</span>
+    </div>
+  </div>
+</div>
+
+<main class="workspace">
+  <!-- LEFT POLICY LAB -->
+  <aside class="rail" id="policy-rail">
+    <div class="rail-head">
+      <span class="rail-title">Policy Lab Controls</span>
+      <button id="reset-btn" class="btn btn-outline btn-xs" type="button">Reset</button>
+    </div>
+
+    <!-- Compare Scheme Switcher -->
+    <div id="compare-rail-section" style="display:none;">
+      <div class="scheme-tabs">
+        <button id="tab-edit-a" type="button" class="scheme-tab active-a">
+          <div class="st-label"><span class="st-dot" style="background:var(--teal)"></span>Scheme A</div>
+          <div class="st-name" id="tab-name-a">Women Farmers DBT</div>
+        </button>
+        <button id="tab-edit-b" type="button" class="scheme-tab">
+          <div class="st-label"><span class="st-dot" style="background:var(--indigo)"></span>Scheme B</div>
+          <div class="st-name" id="tab-name-b">Universal Farmers Support</div>
+        </button>
+      </div>
+      <div class="compare-rail-tools">
+        <button id="copy-ab-btn" class="btn btn-outline btn-xs" type="button">Copy A → B</button>
+        <button id="swap-ab-btn" class="btn btn-outline btn-xs" type="button">Swap A ↔ B</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-label"><span>Preset Archetype</span><span class="hint">Illustrative</span></div>
+      <select id="ctrl-preset" aria-label="Preset scheme archetype" class="select-input"></select>
+    </div>
+
+    <div class="field">
+      <div class="field-label"><span>Scheme Name</span></div>
+      <input id="ctrl-name" aria-label="Scheme name" type="text" class="text-input" maxlength="48" placeholder="Proposed scheme name">
+    </div>
+
+    <div class="section-div">Who Is Eligible</div>
+
+    <div class="field">
+      <div class="field-label"><span>Target Group</span></div>
+      <div id="ctrl-group-grid" class="pill-grid"></div>
+    </div>
+
+    <div class="field">
+      <div class="field-label"><span>Residence</span></div>
+      <div class="seg-3" id="ctrl-residence">
+        <button type="button" data-res="all">All</button>
+        <button type="button" data-res="rural">Rural only</button>
+        <button type="button" data-res="urban">Urban only</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span>Age Band (adult cohort 18–85)</span>
+        <span id="val-age-band" class="field-val">18–85 yrs</span>
+      </div>
+      <div class="age-grid">
+        <div>
+          <input id="ctrl-min-age" aria-label="Minimum age" type="range" min="18" max="85" step="1">
+          <div class="range-ends"><span>Min: <b id="lbl-min-age">18</b></span><span>85</span></div>
+        </div>
+        <div>
+          <input id="ctrl-max-age" aria-label="Maximum age" type="range" min="18" max="85" step="1">
+          <div class="range-ends"><span>18</span><span>Max: <b id="lbl-max-age">85</b></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span>Monthly HH Income Cap</span>
+        <span id="val-cap" class="field-val">₹25,000</span>
+      </div>
+      <input id="ctrl-cap" aria-label="Monthly household income cap in rupees" type="range" min="5000" max="100000" step="1000">
+      <div class="range-ends"><span>₹5k</span><span>₹50k</span><span>₹1L</span></div>
+      <label class="check-row"><input id="ctrl-universal" aria-label="No income cap, universal eligibility" type="checkbox"> No income cap (Universal eligibility)</label>
+    </div>
+
+    <div class="section-div">Transfer &amp; Delivery Friction</div>
+
+    <div class="field">
+      <div class="field-label">
+        <span>Monthly Benefit Amount</span>
+        <span id="val-amount" class="field-val">₹2,000/mo</span>
+      </div>
+      <input id="ctrl-amount" aria-label="Monthly benefit amount in rupees" type="range" min="200" max="5000" step="100">
+      <div class="range-ends"><span>₹200</span><span>₹2,500</span><span>₹5,000</span></div>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span>Est. Baseline Leakage</span>
+        <span id="val-leakage" class="field-val">10.0%</span>
+      </div>
+      <input id="ctrl-leakage" aria-label="Leakage percentage" type="range" min="0" max="35" step="0.5">
+      <div class="range-ends"><span>0%</span><span>17.5%</span><span>35%</span></div>
+      <div class="hint">Scaled by state delivery-risk multiplier (0.66×–1.28×; mean 0.99×).</div>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span>Admin Overhead</span>
+        <span id="val-admin" class="field-val">3.0%</span>
+      </div>
+      <input id="ctrl-admin" aria-label="Admin overhead percentage" type="range" min="0" max="15" step="0.5">
+      <div class="range-ends"><span>0%</span><span>7.5%</span><span>15%</span></div>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span>e-KYC / Access Barrier</span>
+        <span id="val-barrier" class="field-val">1.0×</span>
+      </div>
+      <input id="ctrl-barrier" aria-label="Access and e-KYC barrier multiplier" type="range" min="0" max="2" step="0.1">
+      <div class="range-ends"><span>0.0× Ideal</span><span>1.0× Base</span><span>2.0× High</span></div>
+      <div class="hint">Models Type I exclusion from documentation, connectivity, or Aadhaar-bank seeding gaps.</div>
+    </div>
+
+    <div class="section-div">Simulation &amp; Scope</div>
+
+    <div class="field">
+      <div class="field-label"><span>State / UT Filter</span></div>
+      <select id="ctrl-state" aria-label="State or union territory scope" class="select-input"></select>
+    </div>
+
+    <div class="field">
+      <div class="field-label"><span>Seed &amp; Synthetic Cohort</span><span id="perf-ms" class="hint num"></span></div>
+      <div class="seed-row">
+        <input id="ctrl-seed" aria-label="Random seed" type="number" class="text-input num" min="1" max="99999999" value="2026" title="Deterministic Mulberry32 seed">
+        <button id="rand-seed-btn" aria-label="Pick a random seed" class="btn btn-outline btn-xs" type="button" title="Pick a random seed">↻</button>
+        <select id="ctrl-agents" aria-label="Number of synthetic adults" class="select-input num" title="Number of synthetic adults">
+          <option value="30000">30,000</option>
+          <option value="60000" selected>60,000</option>
+          <option value="120000">120,000</option>
+        </select>
+      </div>
+      <div class="hint">Matches <code>uraikal.py --seed</code> with exact 32-bit PRNG parity.</div>
+    </div>
+  </aside>
+
+  <!-- RIGHT INSIGHTS CANVAS -->
+  <section class="canvas">
+    <!-- KPI Cards -->
+    <div id="kpi-grid" class="kpi-grid"></div>
+
+    <!-- Compare Head-to-Head Banner -->
+    <div id="compare-card" class="card compare-card" style="display:none;"></div>
+
+    <!-- Visuals Row -->
+    <div class="visual-grid">
+      <!-- India Cartogram Tile Map -->
+      <div class="card map-wrap">
+        <div class="card-head">
+          <div>
+            <div class="card-title">India Policy Map · All 36 States &amp; UTs</div>
+            <div class="card-sub">Click any tile to drill down; hover for state diagnostics</div>
+          </div>
+          <select id="map-metric" aria-label="Map metric" class="select-input" style="width:auto; min-width:155px; padding:4px 8px; font-size:11.5px;"></select>
+        </div>
+        <svg id="india-map" class="map-svg" viewBox="0 0 568 532" role="img" aria-label="Cartogram tile map of 28 Indian states and 8 union territories"></svg>
+        <div class="map-legend">
+          <span id="legend-min" class="num">0</span>
+          <div id="legend-ramp" class="legend-ramp"></div>
+          <span id="legend-max" class="num">100</span>
+        </div>
+      </div>
+
+      <!-- Analytical Charts -->
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title" id="chart-title">Rupee Flow &amp; Incidence</div>
+            <div class="card-sub" id="chart-subtitle">Annualised fiscal breakdown (₹ Crore, illustrative)</div>
+          </div>
+          <div class="tab-bar" id="chart-tabs">
+            <button type="button" data-tab="flow" class="active">Rupee Flow</button>
+            <button type="button" data-tab="quintiles">Quintiles</button>
+            <button type="button" data-tab="top">Top States</button>
+            <button type="button" data-tab="sens">Sensitivity</button>
+          </div>
+        </div>
+        <div id="chart-box" class="chart-box"></div>
+        <div id="chart-note" class="chart-note"></div>
+      </div>
+    </div>
+
+    <!-- Automated Diagnostics -->
+    <div class="card">
+      <div class="card-head" style="margin-bottom:7px;">
+        <div class="card-title">Automated Pre-Launch Diagnostics</div>
+        <div class="card-sub">Deterministic flags on exclusion, leakage, equity, and state concentration</div>
+      </div>
+      <div id="diag-grid" class="diag-grid"></div>
+    </div>
+
+    <!-- State / UT Breakdown Table -->
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">State &amp; Union Territory Breakdown</div>
+          <div class="card-sub">Illustrative weighted estimates · click any row to filter dashboard</div>
+        </div>
+        <div class="table-controls">
+          <input id="tbl-search" aria-label="Search states" type="search" class="text-input" placeholder="Search state or code…">
+          <select id="tbl-region" aria-label="Filter states by region" class="select-input">
+            <option value="ALL">All regions</option>
+            <option value="North">North</option>
+            <option value="South">South</option>
+            <option value="East">East</option>
+            <option value="West">West</option>
+            <option value="Central">Central</option>
+            <option value="Northeast">Northeast</option>
+            <option value="Islands">Islands</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="state-table">
+          <thead id="state-thead"></thead>
+          <tbody id="state-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Methodology & Prior Art -->
+    <details class="meth">
+      <summary>Methodology, Exact Formulas, Prior Art Credit &amp; Honest Limitations</summary>
+      <div class="meth-grid">
+        <div>
+          <h4>1. Synthetic Population &amp; Parity</h4>
+          <p>Uraikal generates a stratified cohort of synthetic adults (ages 18–85) across all 28 states and 8 UTs (minimum 120 agents per UT/state for stability), weighted to an illustrative ~93.8 Cr adult frame (~139.1 Cr total). Both this browser app and <code>uraikal.py</code> share the exact same 32-bit <strong>Mulberry32</strong> PRNG and integer allocation.</p>
+          <span class="meth-code">python3 uraikal.py --seed 2026 --preset women_farmers_dbt</span>
+        </div>
+        <div>
+          <h4>2. Fiscal &amp; Exclusion Formulas</h4>
+          <ul>
+            <li><strong>Direct Transfer:</strong> <code>beneficiaries × monthly_amount × 12</code></li>
+            <li><strong>Leakage:</strong> <code>direct × min(0.60, base_leakage × state_risk)</code></li>
+            <li><strong>Admin Overhead:</strong> <code>(direct + leakage) × admin_pct</code></li>
+            <li><strong>Gross Cost:</strong> <code>direct + leakage + admin</code></li>
+            <li><strong>Type I Exclusion:</strong> fixed latent readiness score <code>barrier_u &lt; p_excl</code> (ensures monotonic, noise-free A vs B comparison).</li>
+          </ul>
+        </div>
+        <div>
+          <h4>3. Prior Art &amp; Data Ethics</h4>
+          <p><strong>Prior art:</strong> <em>BharatSim</em> (Ashoka University + Thoughtworks) pioneered open-source synthetic populations for India (originally epidemiological modelling). Uraikal applies synthetic microsimulation to pre-launch welfare policy design.</p>
+          <p><strong>Data notice:</strong> Contains zero real personal data. All state parameters are illustrative census-style weights, never official Census, MoSPI, PLFS, NFHS, or SECC statistics.</p>
+        </div>
+        <div>
+          <h4>4. Known Limitations (v2.0 Prototype)</h4>
+          <ul>
+            <li>Static cross-section — no dynamic aging, migration, or inflation feedback.</li>
+            <li>Behavioral responses (labour supply, local price effects) are not yet modelled.</li>
+            <li>"Farmers" represents adults engaged in cultivation/agricultural work, not exclusively land-title holders.</li>
+            <li>Ready for future calibration against public aggregated PLFS/NFHS marginals.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </section>
+</main>
+
+<!-- Floating Tooltip -->
+<div id="tooltip" class="tooltip" role="tooltip"></div>
+
+<!-- Policy Brief Modal -->
+<div id="brief-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Printable Policy Brief">
+  <div class="modal-panel">
+    <div class="modal-bar">
+      <div class="modal-bar-title">One-Page Printable Policy Brief (A4 Portrait)</div>
+      <div class="modal-actions">
+        <button id="download-brief-btn" class="btn btn-ghost-dark btn-xs" type="button">Download HTML</button>
+        <button id="print-brief-btn" class="btn btn-gold btn-xs" type="button">Print / Save PDF</button>
+        <button id="close-brief-btn" class="btn btn-ghost-dark btn-xs" type="button">Close</button>
+      </div>
+    </div>
+    <div class="brief-preview-wrap">
+      <div id="modal-brief-container" class="brief-sheet"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Print-only target -->
+<div id="print-root"></div>
+
+<script>
+"use strict";
+
+/* =====================================================================
+   URAIKAL v2.0 CORE ENGINE — EXACT PARITY WITH uraikal.py
+   ===================================================================== */
+const PROJECT_NAME = "Uraikal";
+const PROJECT_TAMIL = "உரைகல்";
+const TAGLINE = "Test the scheme before it tests the people.";
+const ENGINE_VERSION = "2.0.0";
+const MIN_AGENTS_PER_STATE = 120;
+
+const DISCLAIMER_FULL =
+  "All population weights are illustrative census-style parameters (not official " +
+  "Census/MoSPI/PLFS/SECC statistics). All beneficiary, exclusion, fiscal cost, " +
+  "and leakage figures are simulated estimates generated from synthetic adults " +
+  "with zero personal data. Prior art: BharatSim (Ashoka University + Thoughtworks).";
+
+// Exact same 36 states & UTs, order, numbers, and 9x9 cartogram coords as uraikal.py
+const STATES = [
+  {code:"UP",name:"Uttar Pradesh",type:"state",region:"North",popM:237.0,adultShare:0.62,ruralShare:0.77,agriShare:0.56,medianIncome:11200,femaleShare:0.482,elderlyShare:0.088,studentRate:0.23,digitalIdGap:0.125,leakageRisk:1.18,tx:3,ty:3},
+  {code:"MH",name:"Maharashtra",type:"state",region:"West",popM:126.0,adultShare:0.71,ruralShare:0.54,agriShare:0.44,medianIncome:18600,femaleShare:0.486,elderlyShare:0.118,studentRate:0.28,digitalIdGap:0.072,leakageRisk:0.88,tx:1,ty:5},
+  {code:"BR",name:"Bihar",type:"state",region:"East",popM:128.0,adultShare:0.58,ruralShare:0.88,agriShare:0.61,medianIncome:8900,femaleShare:0.483,elderlyShare:0.082,studentRate:0.19,digitalIdGap:0.150,leakageRisk:1.28,tx:4,ty:3},
+  {code:"WB",name:"West Bengal",type:"state",region:"East",popM:99.0,adultShare:0.71,ruralShare:0.67,agriShare:0.43,medianIncome:13400,femaleShare:0.491,elderlyShare:0.115,studentRate:0.24,digitalIdGap:0.095,leakageRisk:1.04,tx:4,ty:4},
+  {code:"MP",name:"Madhya Pradesh",type:"state",region:"Central",popM:87.0,adultShare:0.65,ruralShare:0.72,agriShare:0.58,medianIncome:11600,femaleShare:0.485,elderlyShare:0.094,studentRate:0.22,digitalIdGap:0.118,leakageRisk:1.12,tx:1,ty:4},
+  {code:"TN",name:"Tamil Nadu",type:"state",region:"South",popM:77.0,adultShare:0.75,ruralShare:0.51,agriShare:0.34,medianIncome:19200,femaleShare:0.502,elderlyShare:0.138,studentRate:0.34,digitalIdGap:0.052,leakageRisk:0.74,tx:3,ty:7},
+  {code:"RJ",name:"Rajasthan",type:"state",region:"North",popM:81.0,adultShare:0.64,ruralShare:0.75,agriShare:0.57,medianIncome:12900,femaleShare:0.486,elderlyShare:0.095,studentRate:0.25,digitalIdGap:0.106,leakageRisk:1.06,tx:0,ty:4},
+  {code:"KA",name:"Karnataka",type:"state",region:"South",popM:68.0,adultShare:0.73,ruralShare:0.60,agriShare:0.42,medianIncome:19500,femaleShare:0.496,elderlyShare:0.120,studentRate:0.31,digitalIdGap:0.064,leakageRisk:0.80,tx:2,ty:6},
+  {code:"GJ",name:"Gujarat",type:"state",region:"West",popM:71.0,adultShare:0.70,ruralShare:0.56,agriShare:0.42,medianIncome:18200,femaleShare:0.483,elderlyShare:0.105,studentRate:0.26,digitalIdGap:0.068,leakageRisk:0.82,tx:0,ty:5},
+  {code:"AP",name:"Andhra Pradesh",type:"state",region:"South",popM:53.0,adultShare:0.74,ruralShare:0.69,agriShare:0.48,medianIncome:16400,femaleShare:0.502,elderlyShare:0.125,studentRate:0.30,digitalIdGap:0.066,leakageRisk:0.84,tx:3,ty:6},
+  {code:"OD",name:"Odisha",type:"state",region:"East",popM:46.0,adultShare:0.69,ruralShare:0.82,agriShare:0.54,medianIncome:11200,femaleShare:0.496,elderlyShare:0.114,studentRate:0.22,digitalIdGap:0.122,leakageRisk:1.02,tx:3,ty:5},
+  {code:"TG",name:"Telangana",type:"state",region:"South",popM:38.0,adultShare:0.73,ruralShare:0.60,agriShare:0.45,medianIncome:18800,femaleShare:0.498,elderlyShare:0.112,studentRate:0.31,digitalIdGap:0.062,leakageRisk:0.80,tx:2,ty:5},
+  {code:"KL",name:"Kerala",type:"state",region:"South",popM:35.5,adultShare:0.77,ruralShare:0.52,agriShare:0.21,medianIncome:21200,femaleShare:0.522,elderlyShare:0.165,studentRate:0.36,digitalIdGap:0.038,leakageRisk:0.68,tx:2,ty:7},
+  {code:"JH",name:"Jharkhand",type:"state",region:"East",popM:40.0,adultShare:0.62,ruralShare:0.75,agriShare:0.56,medianIncome:10200,femaleShare:0.489,elderlyShare:0.088,studentRate:0.20,digitalIdGap:0.142,leakageRisk:1.22,tx:3,ty:4},
+  {code:"AS",name:"Assam",type:"state",region:"Northeast",popM:36.0,adultShare:0.65,ruralShare:0.85,agriShare:0.52,medianIncome:11400,femaleShare:0.491,elderlyShare:0.086,studentRate:0.22,digitalIdGap:0.132,leakageRisk:1.15,tx:6,ty:4},
+  {code:"PB",name:"Punjab",type:"state",region:"North",popM:30.8,adultShare:0.73,ruralShare:0.62,agriShare:0.36,medianIncome:18900,femaleShare:0.478,elderlyShare:0.128,studentRate:0.29,digitalIdGap:0.058,leakageRisk:0.85,tx:1,ty:2},
+  {code:"CG",name:"Chhattisgarh",type:"state",region:"Central",popM:30.5,adultShare:0.65,ruralShare:0.76,agriShare:0.59,medianIncome:10900,femaleShare:0.498,elderlyShare:0.095,studentRate:0.21,digitalIdGap:0.128,leakageRisk:1.08,tx:2,ty:4},
+  {code:"HR",name:"Haryana",type:"state",region:"North",popM:30.2,adultShare:0.69,ruralShare:0.63,agriShare:0.40,medianIncome:20600,femaleShare:0.472,elderlyShare:0.104,studentRate:0.29,digitalIdGap:0.060,leakageRisk:0.86,tx:1,ty:3},
+  {code:"DL",name:"Delhi",type:"ut",region:"North",popM:21.5,adultShare:0.74,ruralShare:0.03,agriShare:0.02,medianIncome:28400,femaleShare:0.468,elderlyShare:0.098,studentRate:0.34,digitalIdGap:0.048,leakageRisk:0.78,tx:2,ty:3},
+  {code:"JK",name:"Jammu & Kashmir",type:"ut",region:"North",popM:13.7,adultShare:0.68,ruralShare:0.72,agriShare:0.44,medianIncome:14600,femaleShare:0.478,elderlyShare:0.096,studentRate:0.27,digitalIdGap:0.098,leakageRisk:1.04,tx:1,ty:1},
+  {code:"UK",name:"Uttarakhand",type:"state",region:"North",popM:11.7,adultShare:0.70,ruralShare:0.69,agriShare:0.48,medianIncome:16800,femaleShare:0.494,elderlyShare:0.114,studentRate:0.31,digitalIdGap:0.088,leakageRisk:0.90,tx:3,ty:2},
+  {code:"HP",name:"Himachal Pradesh",type:"state",region:"North",popM:7.5,adultShare:0.74,ruralShare:0.89,agriShare:0.56,medianIncome:17600,femaleShare:0.498,elderlyShare:0.132,studentRate:0.33,digitalIdGap:0.062,leakageRisk:0.76,tx:2,ty:1},
+  {code:"TR",name:"Tripura",type:"state",region:"Northeast",popM:4.2,adultShare:0.70,ruralShare:0.73,agriShare:0.45,medianIncome:12400,femaleShare:0.492,elderlyShare:0.104,studentRate:0.24,digitalIdGap:0.102,leakageRisk:0.94,tx:6,ty:6},
+  {code:"ML",name:"Meghalaya",type:"state",region:"Northeast",popM:3.4,adultShare:0.58,ruralShare:0.79,agriShare:0.55,medianIncome:11800,femaleShare:0.498,elderlyShare:0.072,studentRate:0.22,digitalIdGap:0.138,leakageRisk:1.12,tx:6,ty:5},
+  {code:"MN",name:"Manipur",type:"state",region:"Northeast",popM:3.2,adultShare:0.66,ruralShare:0.70,agriShare:0.47,medianIncome:12100,femaleShare:0.498,elderlyShare:0.092,studentRate:0.28,digitalIdGap:0.125,leakageRisk:1.14,tx:7,ty:5},
+  {code:"NL",name:"Nagaland",type:"state",region:"Northeast",popM:2.2,adultShare:0.64,ruralShare:0.70,agriShare:0.52,medianIncome:13100,femaleShare:0.486,elderlyShare:0.082,studentRate:0.25,digitalIdGap:0.135,leakageRisk:1.18,tx:7,ty:4},
+  {code:"GA",name:"Goa",type:"state",region:"West",popM:1.6,adultShare:0.77,ruralShare:0.37,agriShare:0.14,medianIncome:27800,femaleShare:0.496,elderlyShare:0.140,studentRate:0.35,digitalIdGap:0.036,leakageRisk:0.66,tx:1,ty:6},
+  {code:"AR",name:"Arunachal Pradesh",type:"state",region:"Northeast",popM:1.6,adultShare:0.63,ruralShare:0.76,agriShare:0.54,medianIncome:13400,femaleShare:0.486,elderlyShare:0.074,studentRate:0.24,digitalIdGap:0.148,leakageRisk:1.20,tx:7,ty:3},
+  {code:"PY",name:"Puducherry",type:"ut",region:"South",popM:1.6,adultShare:0.75,ruralShare:0.31,agriShare:0.15,medianIncome:21400,femaleShare:0.512,elderlyShare:0.126,studentRate:0.35,digitalIdGap:0.044,leakageRisk:0.72,tx:4,ty:7},
+  {code:"MZ",name:"Mizoram",type:"state",region:"Northeast",popM:1.2,adultShare:0.66,ruralShare:0.48,agriShare:0.46,medianIncome:15400,femaleShare:0.496,elderlyShare:0.090,studentRate:0.27,digitalIdGap:0.096,leakageRisk:0.90,tx:7,ty:6},
+  {code:"CH",name:"Chandigarh",type:"ut",region:"North",popM:1.2,adultShare:0.74,ruralShare:0.03,agriShare:0.02,medianIncome:29600,femaleShare:0.456,elderlyShare:0.102,studentRate:0.35,digitalIdGap:0.034,leakageRisk:0.68,tx:2,ty:2},
+  {code:"SK",name:"Sikkim",type:"state",region:"Northeast",popM:0.7,adultShare:0.72,ruralShare:0.74,agriShare:0.42,medianIncome:21800,femaleShare:0.476,elderlyShare:0.102,studentRate:0.32,digitalIdGap:0.064,leakageRisk:0.76,tx:5,ty:3},
+  {code:"DN",name:"DNH & Daman and Diu",type:"ut",region:"West",popM:0.6,adultShare:0.70,ruralShare:0.51,agriShare:0.22,medianIncome:19800,femaleShare:0.415,elderlyShare:0.068,studentRate:0.24,digitalIdGap:0.066,leakageRisk:0.80,tx:0,ty:6},
+  {code:"AN",name:"Andaman & Nicobar",type:"ut",region:"Islands",popM:0.4,adultShare:0.74,ruralShare:0.62,agriShare:0.26,medianIncome:20800,femaleShare:0.472,elderlyShare:0.104,studentRate:0.27,digitalIdGap:0.092,leakageRisk:0.86,tx:8,ty:8},
+  {code:"LA",name:"Ladakh",type:"ut",region:"North",popM:0.3,adultShare:0.70,ruralShare:0.77,agriShare:0.48,medianIncome:15800,femaleShare:0.464,elderlyShare:0.102,studentRate:0.26,digitalIdGap:0.120,leakageRisk:0.96,tx:2,ty:0},
+  {code:"LD",name:"Lakshadweep",type:"ut",region:"Islands",popM:0.07,adultShare:0.73,ruralShare:0.22,agriShare:0.16,medianIncome:21600,femaleShare:0.490,elderlyShare:0.118,studentRate:0.30,digitalIdGap:0.058,leakageRisk:0.74,tx:0,ty:8}
+];
+
+const STATE_INDEX = Object.fromEntries(STATES.map((s, i) => [s.code, i]));
+
+const GROUPS = {
+  women_farmers: "Women Farmers",
+  farmers: "Farmers",
+  students: "Students (18+)",
+  elderly: "Elderly (60+)",
+  women: "Women",
+  all_adults: "All Adults"
+};
+
+const PRESETS = {
+  women_farmers_dbt: { name:"Women Farmers DBT", group:"women_farmers", amount:2000, income_cap:25000, residence:"rural", min_age:18, max_age:85, leakage:10.0, admin:3.0, barrier:1.0 },
+  universal_farmers: { name:"Universal Farmers Support", group:"farmers", amount:500, income_cap:0, residence:"all", min_age:18, max_age:85, leakage:12.0, admin:3.5, barrier:1.0 },
+  old_age_pension:   { name:"Old-Age Social Pension", group:"elderly", amount:1500, income_cap:15000, residence:"all", min_age:60, max_age:85, leakage:9.0, admin:2.5, barrier:1.0 },
+  youth_stipend:     { name:"Youth Student Stipend", group:"students", amount:1000, income_cap:30000, residence:"all", min_age:18, max_age:25, leakage:8.0, admin:4.0, barrier:1.0 },
+  women_basic:       { name:"Women Basic Transfer", group:"women", amount:1500, income_cap:20000, residence:"all", min_age:18, max_age:85, leakage:10.0, admin:3.0, barrier:1.0 },
+  targeted_ubi:      { name:"Targeted Adult Floor", group:"all_adults", amount:1000, income_cap:12000, residence:"all", min_age:18, max_age:85, leakage:11.0, admin:3.5, barrier:1.0 }
+};
+
+function clamp(v, lo, hi) { v = Number(v); if (!Number.isFinite(v)) return lo; return v < lo ? lo : (v > hi ? hi : v); }
+
+/* Validate/clamp a scheme exactly like uraikal.py normalize_scheme().
+   Invalid inputs are clamped to safe ranges instead of producing
+   negative costs or NaN results. */
+function normalizeScheme(raw) {
+  raw = raw || {};
+  const group = raw.group in GROUPS ? raw.group : "women_farmers";
+  const residence = ["all", "rural", "urban"].includes(raw.residence) ? raw.residence : "all";
+  let minAge = Math.round(clamp(raw.min_age ?? 18, 18, 85));
+  let maxAge = Math.round(clamp(raw.max_age ?? 85, 18, 85));
+  if (minAge > maxAge) [minAge, maxAge] = [maxAge, minAge];
+  return {
+    name: String(raw.name || GROUPS[group]),
+    group,
+    amount: clamp(raw.amount ?? 2000, 0, 50000),
+    income_cap: Math.max(0, Math.round(clamp(raw.income_cap ?? 25000, 0, 10000000))),
+    residence,
+    min_age: minAge,
+    max_age: maxAge,
+    leakage: clamp(raw.leakage ?? 10.0, 0, 50),
+    admin: clamp(raw.admin ?? 3.0, 0, 25),
+    barrier: clamp(raw.barrier ?? 1.0, 0, 2.5)
+  };
+}
+
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function allocateCounts(totalN, minPerState = MIN_AGENTS_PER_STATE) {
+  const nStates = STATES.length;
+  if (minPerState * nStates > totalN) minPerState = Math.max(1, Math.floor(totalN / nStates));
+  const remaining = totalN - minPerState * nStates;
+  let totalAdult = 0;
+  for (let i = 0; i < nStates; i++) totalAdult += STATES[i].popM * STATES[i].adultShare;
+  const raw = new Array(nStates);
+  const counts = new Array(nStates);
+  let sumC = 0;
+  for (let i = 0; i < nStates; i++) {
+    raw[i] = ((STATES[i].popM * STATES[i].adultShare) / totalAdult) * remaining;
+    counts[i] = minPerState + Math.floor(raw[i]);
+    sumC += counts[i];
+  }
+  const leftover = totalN - sumC;
+  const order = Array.from({length: nStates}, (_, i) => i);
+  order.sort((a, b) => {
+    const fa = raw[a] - Math.floor(raw[a]);
+    const fb = raw[b] - Math.floor(raw[b]);
+    if (fb !== fa) return fb - fa;
+    return a - b;
+  });
+  for (let k = 0; k < leftover; k++) counts[order[k]] += 1;
+  return counts;
+}
+
+function generatePopulation(seed, nAgents) {
+  const rng = mulberry32(seed);
+  const counts = allocateCounts(nAgents, MIN_AGENTS_PER_STATE);
+
+  const stateIdx = new Uint8Array(nAgents);
+  const weights = new Float64Array(nAgents);
+  const rural = new Uint8Array(nAgents);
+  const female = new Uint8Array(nAgents);
+  const age = new Uint8Array(nAgents);
+  const farmer = new Uint8Array(nAgents);
+  const student = new Uint8Array(nAgents);
+  const income = new Int32Array(nAgents);
+  const barrierU = new Float64Array(nAgents);
+
+  let totalPopM = 0;
+  let totalAdultM = 0;
+  let ptr = 0;
+
+  for (let si = 0; si < STATES.length; si++) {
+    const s = STATES[si];
+    const nS = counts[si];
+    const adultM = s.popM * s.adultShare;
+    totalPopM += s.popM;
+    totalAdultM += adultM;
+    const w = (adultM * 1000000.0) / nS;
+
+    for (let j = 0; j < nS; j++, ptr++) {
+      const uRural = rng();
+      const isRural = uRural < s.ruralShare ? 1 : 0;
+
+      const uFemale = rng();
+      const isFemale = uFemale < s.femaleShare ? 1 : 0;
+
+      const uAge1 = rng();
+      const uAge2 = rng();
+      let aVal;
+      if (uAge1 < s.elderlyShare) {
+        aVal = 60 + Math.floor(uAge2 * 26);
+      } else if (uAge1 < s.elderlyShare + 0.24) {
+        aVal = 18 + Math.floor(uAge2 * 8);
+      } else {
+        aVal = 26 + Math.floor(uAge2 * 34);
+      }
+
+      const uFarm = rng();
+      const farmProb = clamp(s.agriShare * (isRural ? 0.72 : 0.08), 0.01, 0.75);
+      const isFarmer = uFarm < farmProb ? 1 : 0;
+
+      const uStud = rng();
+      let studProb = 0.0;
+      if (aVal >= 18 && aVal <= 25) {
+        studProb = clamp(s.studentRate * (isRural ? 0.78 : 1.28), 0.05, 0.72);
+      } else if (aVal >= 26 && aVal <= 29) {
+        studProb = 0.025;
+      }
+      const isStudent = uStud < studProb ? 1 : 0;
+
+      let u1 = rng();
+      if (u1 < 1e-12) u1 = 1e-12;
+      const u2 = rng();
+      const z = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
+      const med = s.medianIncome * (isRural ? 0.74 : 1.34) * (isFarmer ? 0.86 : 1.0);
+      const rawInc = med * Math.exp(0.68 * z);
+      const inc = Math.round(clamp(rawInc, 1200.0, 400000.0));
+
+      const bU = rng();
+
+      stateIdx[ptr] = si;
+      weights[ptr] = w;
+      rural[ptr] = isRural;
+      female[ptr] = isFemale;
+      age[ptr] = aVal;
+      farmer[ptr] = isFarmer;
+      student[ptr] = isStudent;
+      income[ptr] = inc;
+      barrierU[ptr] = bU;
+    }
+  }
+
+  // Weighted national quintile cutoffs (matches Python sort by (income, idx))
+  const order = new Int32Array(nAgents);
+  for (let i = 0; i < nAgents; i++) order[i] = i;
+  order.sort((a, b) => (income[a] - income[b]) || (a - b));
+
+  let totalWeight = 0;
+  for (let i = 0; i < nAgents; i++) totalWeight += weights[i];
+  const targets = [0.20 * totalWeight, 0.40 * totalWeight, 0.60 * totalWeight, 0.80 * totalWeight];
+  const cutoffs = [0, 0, 0, 0];
+  let cum = 0;
+  let tIdx = 0;
+  for (let k = 0; k < nAgents; k++) {
+    const idx = order[k];
+    cum += weights[idx];
+    while (tIdx < 4 && cum >= targets[tIdx]) {
+      cutoffs[tIdx] = income[idx];
+      tIdx++;
+    }
+  }
+  while (tIdx < 4) { cutoffs[tIdx] = income[order[nAgents - 1]]; tIdx++; }
+
+  const quintile = new Uint8Array(nAgents);
+  for (let i = 0; i < nAgents; i++) {
+    const inc = income[i];
+    quintile[i] = inc <= cutoffs[0] ? 0 : (inc <= cutoffs[1] ? 1 : (inc <= cutoffs[2] ? 2 : (inc <= cutoffs[3] ? 3 : 4)));
+  }
+
+  return {
+    seed, nAgents, counts, stateIdx, weights, rural, female, age, farmer, student, income, barrierU,
+    quintile, quintileCutoffs: cutoffs, totalPopM, totalAdultM, totalWeight
+  };
+}
+
+function matchesGroup(group, isFemale, isFarmer, isStudent, aVal) {
+  if (group === "women_farmers") return isFemale === 1 && isFarmer === 1;
+  if (group === "farmers") return isFarmer === 1;
+  if (group === "students") return isStudent === 1;
+  if (group === "elderly") return aVal >= 60;
+  if (group === "women") return isFemale === 1;
+  return true;
+}
+
+function evaluateScheme(pop, schemeRaw, stateFilter, includeFlags = false) {
+  const scheme = normalizeScheme(schemeRaw);
+  const sf = String(stateFilter || "ALL").toUpperCase();
+  if (sf !== "ALL" && !(sf in STATE_INDEX)) {
+    throw new Error(`Unknown state/UT code '${stateFilter}'. Use ALL or a valid 2-letter code.`);
+  }
+  const filterIdx = sf === "ALL" ? -1 : STATE_INDEX[sf];
+  const group = scheme.group;
+  const amountYr = scheme.amount * 12.0;
+  const cap = scheme.income_cap;
+  const res = scheme.residence;
+  const minAge = Math.min(scheme.min_age, scheme.max_age);
+  const maxAge = Math.max(scheme.min_age, scheme.max_age);
+  const leakBase = scheme.leakage / 100.0;
+  const adminRate = scheme.admin / 100.0;
+  const barrierMult = scheme.barrier;
+
+  const nS = STATES.length;
+  const stSample = new Int32Array(nS);
+  const stScope = new Float64Array(nS);
+  const stElig = new Float64Array(nS);
+  const stBen = new Float64Array(nS);
+  const stExcl = new Float64Array(nS);
+  const stDirect = new Float64Array(nS);
+  const stLeak = new Float64Array(nS);
+  const stAdmin = new Float64Array(nS);
+
+  const qElig = new Float64Array(5);
+  const qBen = new Float64Array(5);
+  const qDirect = new Float64Array(5);
+
+  const stateEffLeak = STATES.map(s => clamp(leakBase * s.leakageRisk, 0.0, 0.60));
+  const benFlags = includeFlags ? new Uint8Array(pop.nAgents) : null;
+  const scopeFlags = includeFlags ? new Uint8Array(pop.nAgents) : null;
+
+  let totalScope = 0, totalElig = 0, totalBen = 0, totalExcl = 0;
+  let totalDirect = 0, totalLeak = 0, totalAdmin = 0, scopeSample = 0;
+
+  const { stateIdx, weights, rural, female, age, farmer, student, income, barrierU, quintile, nAgents } = pop;
+
+  for (let i = 0; i < nAgents; i++) {
+    const si = stateIdx[i];
+    if (filterIdx !== -1 && si !== filterIdx) continue;
+    const w = weights[i];
+    scopeSample++;
+    stSample[si]++;
+    stScope[si] += w;
+    totalScope += w;
+    if (scopeFlags) scopeFlags[i] = 1;
+
+    const isRural = rural[i];
+    if (res === "rural" && isRural === 0) continue;
+    if (res === "urban" && isRural === 1) continue;
+    const aVal = age[i];
+    if (aVal < minAge || aVal > maxAge) continue;
+    if (!matchesGroup(group, female[i], farmer[i], student[i], aVal)) continue;
+    if (cap > 0 && income[i] > cap) continue;
+
+    const qi = quintile[i];
+    stElig[si] += w;
+    qElig[qi] += w;
+    totalElig += w;
+
+    const exclProb = clamp(
+      STATES[si].digitalIdGap * (isRural ? 1.25 : 0.72) * (qi <= 1 ? 1.20 : 0.85) * barrierMult,
+      0.0, 0.65
+    );
+    if (barrierU[i] < exclProb) {
+      stExcl[si] += w;
+      totalExcl += w;
+    } else {
+      stBen[si] += w;
+      qBen[qi] += w;
+      totalBen += w;
+      const d = w * amountYr;
+      const lk = d * stateEffLeak[si];
+      const ad = (d + lk) * adminRate;
+      stDirect[si] += d;
+      stLeak[si] += lk;
+      stAdmin[si] += ad;
+      qDirect[qi] += d;
+      totalDirect += d;
+      totalLeak += lk;
+      totalAdmin += ad;
+      if (benFlags) benFlags[i] = 1;
+    }
+  }
+
+  const totalGross = totalDirect + totalLeak + totalAdmin;
+  const CR = 1e7;
+
+  const perState = [];
+  for (let si = 0; si < nS; si++) {
+    if (filterIdx !== -1 && si !== filterIdx) continue;
+    const s = STATES[si];
+    const grossS = stDirect[si] + stLeak[si] + stAdmin[si];
+    perState.push({
+      code: s.code, name: s.name, type: s.type, region: s.region,
+      sample_n: stSample[si], illustrative_pop_m: s.popM,
+      adult_scope: stScope[si], eligible: stElig[si],
+      beneficiaries: stBen[si], excluded: stExcl[si],
+      coverage_pct: stScope[si] > 0 ? (stBen[si] / stScope[si]) * 100.0 : 0.0,
+      exclusion_rate_pct: stElig[si] > 0 ? (stExcl[si] / stElig[si]) * 100.0 : 0.0,
+      direct_cr: stDirect[si] / CR, leakage_cr: stLeak[si] / CR,
+      admin_cr: stAdmin[si] / CR, gross_cr: grossS / CR,
+      eff_leakage_pct: stateEffLeak[si] * 100.0,
+      leakage_share_of_gross_pct: grossS > 0 ? (stLeak[si] / grossS) * 100.0 : 0.0
+    });
+  }
+
+  const b40Share = totalDirect > 0 ? ((qDirect[0] + qDirect[1]) / totalDirect) * 100.0 : 0.0;
+  const top20Share = totalDirect > 0 ? (qDirect[4] / totalDirect) * 100.0 : 0.0;
+  const delivEff = totalGross > 0 ? (totalDirect / totalGross) * 100.0 : 0.0;
+  const leakOnDirect = totalDirect > 0 ? (totalLeak / totalDirect) * 100.0 : 0.0;
+  const exclRate = totalElig > 0 ? (totalExcl / totalElig) * 100.0 : 0.0;
+  const covPct = totalScope > 0 ? (totalBen / totalScope) * 100.0 : 0.0;
+
+  const diagnostics = [];
+  if (exclRate >= 12.0) {
+    diagnostics.push({ level:"warn", title:"High exclusion risk (Type I error)",
+      text:`Access/e-KYC barriers exclude ${exclRate.toFixed(1)}% of eligible adults (${fmtCount(totalExcl)}). Lowering friction widens reach without changing eligibility.` });
+  } else if (totalElig > 0) {
+    diagnostics.push({ level:"ok", title:"Moderate exclusion friction",
+      text:`Estimated exclusion error is ${exclRate.toFixed(1)}% of eligible adults (${fmtCount(totalExcl)}). Assisted enrolment can capture remaining households.` });
+  }
+  if (totalGross > 0 && leakOnDirect >= 9.0) {
+    const extraBen = scheme.amount > 0 ? (totalLeak * 0.5) / (scheme.amount * 12.0) : 0;
+    diagnostics.push({ level:"warn", title:"Material leakage overhead",
+      text:`Estimated leakage adds ${fmtCr(totalLeak / CR)}/yr (${leakOnDirect.toFixed(1)}% of direct transfers). Halving leakage frees ${fmtCr((totalLeak * 0.5) / CR)}/yr (~${fmtCount(extraBen)} more beneficiaries).` });
+  }
+  if (totalDirect > 0) {
+    if (b40Share >= 65.0) {
+      diagnostics.push({ level:"good", title:"Strongly progressive targeting",
+        text:`${b40Share.toFixed(1)}% of direct benefits reach the poorest 40% (Q1–Q2); only ${top20Share.toFixed(1)}% reaches Q5.` });
+    } else if (b40Share < 45.0) {
+      diagnostics.push({ level:"warn", title:"Diluted progressivity / inclusion error",
+        text:`Only ${b40Share.toFixed(1)}% of direct benefits reach Q1–Q2, while ${top20Share.toFixed(1)}% goes to Q5. Tightening the income cap sharpens equity.` });
+    } else {
+      diagnostics.push({ level:"info", title:"Balanced quintile incidence",
+        text:`${b40Share.toFixed(1)}% of direct benefits reach Q1–Q2 and ${top20Share.toFixed(1)}% reaches Q5.` });
+    }
+  }
+  if (perState.length > 1) {
+    let worst = perState[0];
+    for (const r of perState) if (r.excluded > worst.excluded) worst = r;
+    if (worst.excluded > 0) {
+      diagnostics.push({ level:"info", title:`Largest unmet need: ${worst.name}`,
+        text:`${worst.name} accounts for ${fmtCount(worst.excluded)} excluded eligible adults (${worst.exclusion_rate_pct.toFixed(1)}% of its eligible pool).` });
+    }
+  }
+
+  return {
+    scheme: {...scheme},
+    state_filter: sf,
+    seed: pop.seed,
+    n_agents_total: pop.nAgents,
+    sample_n: scopeSample,
+    totals: {
+      adult_scope: totalScope, eligible: totalElig, beneficiaries: totalBen, excluded: totalExcl,
+      coverage_pct: covPct, exclusion_rate_pct: exclRate,
+      direct_cr: totalDirect / CR, leakage_cr: totalLeak / CR, admin_cr: totalAdmin / CR,
+      gross_cr: totalGross / CR, monthly_gross_cr: (totalGross / 12.0) / CR,
+      leakage_rate_on_direct_pct: leakOnDirect,
+      leakage_share_of_gross_pct: totalGross > 0 ? (totalLeak / totalGross) * 100.0 : 0.0,
+      admin_share_of_gross_pct: totalGross > 0 ? (totalAdmin / totalGross) * 100.0 : 0.0,
+      delivery_efficiency_pct: delivEff,
+      cost_per_beneficiary_yr: totalBen > 0 ? totalGross / totalBen : 0.0,
+      bottom40_share_pct: b40Share,
+      top20_share_pct: top20Share
+    },
+    quintiles: ["Q1 Poorest","Q2 Lower","Q3 Middle","Q4 Upper","Q5 Richest"].map((label, qi) => ({
+      label, eligible: qElig[qi], beneficiaries: qBen[qi],
+      direct_cr: qDirect[qi] / CR,
+      share_of_direct_pct: totalDirect > 0 ? (qDirect[qi] / totalDirect) * 100.0 : 0.0
+    })),
+    states: perState,
+    diagnostics,
+    _benFlags: benFlags,
+    _scopeFlags: scopeFlags
+  };
+}
+
+function compareSchemes(pop, schemeA, schemeB, stateFilter) {
+  const a = evaluateScheme(pop, schemeA, stateFilter, true);
+  const b = evaluateScheme(pop, schemeB, stateFilter, true);
+  let both = 0, aOnly = 0, bOnly = 0, neither = 0;
+  for (let i = 0; i < pop.nAgents; i++) {
+    if (!a._scopeFlags[i]) continue;
+    const w = pop.weights[i];
+    const ia = a._benFlags[i], ib = b._benFlags[i];
+    if (ia && ib) both += w;
+    else if (ia) aOnly += w;
+    else if (ib) bOnly += w;
+    else neither += w;
+  }
+  a._benFlags = null; a._scopeFlags = null; b._benFlags = null; b._scopeFlags = null;
+  const ta = a.totals, tb = b.totals;
+  const perStateDelta = a.states.map((sa, idx) => {
+    const sb = b.states[idx];
+    return {
+      code: sa.code, name: sa.name,
+      delta_beneficiaries: sb.beneficiaries - sa.beneficiaries,
+      delta_excluded: sb.excluded - sa.excluded,
+      delta_gross_cr: sb.gross_cr - sa.gross_cr,
+      delta_coverage_pp: sb.coverage_pct - sa.coverage_pct
+    };
+  });
+  return {
+    a, b,
+    deltas: {
+      beneficiaries: tb.beneficiaries - ta.beneficiaries,
+      excluded: tb.excluded - ta.excluded,
+      gross_cr: tb.gross_cr - ta.gross_cr,
+      direct_cr: tb.direct_cr - ta.direct_cr,
+      leakage_cr: tb.leakage_cr - ta.leakage_cr,
+      admin_cr: tb.admin_cr - ta.admin_cr,
+      coverage_pp: tb.coverage_pct - ta.coverage_pct,
+      exclusion_rate_pp: tb.exclusion_rate_pct - ta.exclusion_rate_pct,
+      bottom40_share_pp: tb.bottom40_share_pct - ta.bottom40_share_pct,
+      delivery_efficiency_pp: tb.delivery_efficiency_pct - ta.delivery_efficiency_pct
+    },
+    overlap: { both, a_only: aOnly, b_only: bOnly, neither },
+    per_state_delta: perStateDelta
+  };
+}
+
+/* =====================================================================
+   FORMATTING HELPERS (Indian Lakh / Crore style)
+   ===================================================================== */
+function fmtCount(val, signed = false) {
+  if (!Number.isFinite(val)) return "—";
+  const av = Math.abs(val);
+  const sign = val < 0 ? "−" : (signed && val > 0 ? "+" : "");
+  if (av >= 1e7) return `${sign}${(av / 1e7).toFixed(2)} Cr`;
+  if (av >= 1e5) return `${sign}${(av / 1e5).toFixed(2)} L`;
+  if (av >= 1e3) return `${sign}${(av / 1e3).toFixed(1)}K`;
+  return `${sign}${Math.round(av)}`;
+}
+function fmtINR(num) {
+  if (!Number.isFinite(num)) return "₹—";
+  const s = Math.round(Math.abs(num)).toString();
+  if (s.length <= 3) return (num < 0 ? "−₹" : "₹") + s;
+  const last3 = s.slice(-3);
+  let rest = s.slice(0, -3);
+  const parts = [];
+  while (rest.length > 2) { parts.unshift(rest.slice(-2)); rest = rest.slice(0, -2); }
+  if (rest) parts.unshift(rest);
+  return (num < 0 ? "−₹" : "₹") + parts.join(",") + "," + last3;
+}
+function fmtCr(val, signed = false) {
+  if (!Number.isFinite(val)) return "—";
+  const sign = val < 0 ? "−" : (signed && val > 0 ? "+" : "");
+  return `${sign}${fmtINR(Math.abs(val))} Cr`;
+}
+function fmtCrShort(val, signed = false) {
+  if (!Number.isFinite(val)) return "—";
+  const av = Math.abs(val);
+  const sign = val < 0 ? "−" : (signed && val > 0 ? "+" : "");
+  if (av >= 1e5) return `${sign}₹${(av / 1e5).toFixed(2)}L Cr`;
+  if (av >= 1e3) return `${sign}₹${(av / 1e3).toFixed(1)}K Cr`;
+  return `${sign}₹${Math.round(av)} Cr`;
+}
+function escHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function lerpColor(hexA, hexB, t) {
+  t = clamp(t, 0, 1);
+  const a = [parseInt(hexA.slice(1,3),16), parseInt(hexA.slice(3,5),16), parseInt(hexA.slice(5,7),16)];
+  const b = [parseInt(hexB.slice(1,3),16), parseInt(hexB.slice(3,5),16), parseInt(hexB.slice(5,7),16)];
+  const r = Math.round(a[0] + (b[0] - a[0]) * t);
+  const g = Math.round(a[1] + (b[1] - a[1]) * t);
+  const bl = Math.round(a[2] + (b[2] - a[2]) * t);
+  return `rgb(${r},${g},${bl})`;
+}
+function luminance(rgbStr) {
+  const m = rgbStr.match(/\d+/g);
+  if (!m) return 200;
+  return 0.299 * (+m[0]) + 0.587 * (+m[1]) + 0.114 * (+m[2]);
+}
+
+/* =====================================================================
+   APPLICATION STATE
+   ===================================================================== */
+const app = {
+  mode: "single",          // "single" | "compare"
+  editing: "a",            // "a" | "b"
+  schemeA: { ...PRESETS.women_farmers_dbt },
+  schemeB: { ...PRESETS.universal_farmers },
+  stateFilter: "ALL",
+  seed: 2026,
+  nAgents: 60000,
+  mapMetric: "coverage_pct",
+  chartTab: "flow",
+  topMetric: "gross_cr",
+  sensLever: "leakage",
+  sortCol: "gross_cr",
+  sortDir: "desc",
+  search: "",
+  regionFilter: "ALL",
+  pop: null,
+  lastSingle: null,
+  lastCompare: null
+};
+
+const $ = (id) => document.getElementById(id);
+
+function activeScheme() { return (app.mode === "compare" && app.editing === "b") ? app.schemeB : app.schemeA; }
+
+function ensurePopulation() {
+  if (!app.pop || app.pop.seed !== app.seed || app.pop.nAgents !== app.nAgents) {
+    app.pop = generatePopulation(app.seed, app.nAgents);
+  }
+}
+
+/* =====================================================================
+   INITIALIZE STATIC CONTROLS
+   ===================================================================== */
+function initControls() {
+  // Presets
+  const presetSel = $("ctrl-preset");
+  presetSel.innerHTML = Object.entries(PRESETS).map(([k, v]) =>
+    `<option value="${k}">${escHtml(v.name)}</option>`
+  ).join("") + `<option value="custom">Custom configuration</option>`;
+
+  // Target groups
+  $("ctrl-group-grid").innerHTML = Object.entries(GROUPS).map(([k, label]) =>
+    `<button type="button" class="pill-btn" data-group="${k}">${escHtml(label)}</button>`
+  ).join("");
+
+  // State filter dropdown
+  const sortedStates = [...STATES].sort((a, b) => a.name.localeCompare(b.name));
+  $("ctrl-state").innerHTML = `<option value="ALL">All India (28 States + 8 UTs)</option>` +
+    sortedStates.map(s => `<option value="${s.code}">${escHtml(s.name)} (${s.code})${s.type === "ut" ? " · UT" : ""}</option>`).join("");
+
+  populateMapMetrics();
+  syncControlsFromState();
+  bindEvents();
+}
+
+function populateMapMetrics() {
+  const opts = [
+    ["coverage_pct", "Map: Coverage %"],
+    ["excluded", "Map: Excluded Eligible"],
+    ["gross_cr", "Map: Gross Cost (₹ Cr)"],
+    ["eff_leakage_pct", "Map: Eff. Leakage %"]
+  ];
+  if (app.mode === "compare") {
+    opts.push(["delta_beneficiaries", "Compare: Δ Beneficiaries"]);
+    opts.push(["delta_gross_cr", "Compare: Δ Cost (₹ Cr)"]);
+  } else if (app.mapMetric.startsWith("delta_")) {
+    app.mapMetric = "coverage_pct";
+  }
+  $("map-metric").innerHTML = opts.map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
+  $("map-metric").value = app.mapMetric;
+}
+
+function detectPreset(s) {
+  for (const [k, p] of Object.entries(PRESETS)) {
+    if (s.group === p.group && s.amount === p.amount && s.income_cap === p.income_cap &&
+        s.residence === p.residence && s.min_age === p.min_age && s.max_age === p.max_age &&
+        Math.abs(s.leakage - p.leakage) < 1e-6 && Math.abs(s.admin - p.admin) < 1e-6 &&
+        Math.abs(s.barrier - p.barrier) < 1e-6) return k;
+  }
+  return "custom";
+}
+
+function syncControlsFromState() {
+  const isB = app.mode === "compare" && app.editing === "b";
+  $("policy-rail").classList.toggle("editing-b", isB);
+  $("compare-rail-section").style.display = app.mode === "compare" ? "block" : "none";
+  $("mode-single-btn").classList.toggle("active", app.mode === "single");
+  $("mode-compare-btn").classList.toggle("active", app.mode === "compare");
+  $("tab-edit-a").classList.toggle("active-a", app.editing === "a");
+  $("tab-edit-b").classList.toggle("active-b", app.editing === "b");
+  $("tab-name-a").textContent = app.schemeA.name;
+  $("tab-name-b").textContent = app.schemeB.name;
+
+  const s = activeScheme();
+  $("ctrl-preset").value = detectPreset(s);
+  $("ctrl-name").value = s.name;
+  document.querySelectorAll("#ctrl-group-grid .pill-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.group === s.group);
+  });
+  document.querySelectorAll("#ctrl-residence button").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.res === s.residence);
+  });
+  $("ctrl-min-age").value = s.min_age;
+  $("ctrl-max-age").value = s.max_age;
+  $("lbl-min-age").textContent = s.min_age;
+  $("lbl-max-age").textContent = s.max_age;
+  $("val-age-band").textContent = `${s.min_age}–${s.max_age} yrs`;
+
+  const isUniv = s.income_cap <= 0;
+  $("ctrl-universal").checked = isUniv;
+  $("ctrl-cap").disabled = isUniv;
+  $("ctrl-cap").value = isUniv ? 25000 : clamp(s.income_cap, 5000, 100000);
+  $("val-cap").textContent = isUniv ? "Universal" : `${fmtINR(s.income_cap)}`;
+
+  $("ctrl-amount").value = s.amount;
+  $("val-amount").textContent = `${fmtINR(s.amount)}/mo`;
+  $("ctrl-leakage").value = s.leakage;
+  $("val-leakage").textContent = `${s.leakage.toFixed(1)}%`;
+  $("ctrl-admin").value = s.admin;
+  $("val-admin").textContent = `${s.admin.toFixed(1)}%`;
+  $("ctrl-barrier").value = s.barrier;
+  $("val-barrier").textContent = `${s.barrier.toFixed(1)}×`;
+
+  ["val-age-band","val-cap","val-amount","val-leakage","val-admin","val-barrier"].forEach(id => {
+    $(id).classList.toggle("accent-a", !isB);
+    $(id).classList.toggle("accent-b", isB);
+  });
+
+  $("ctrl-state").value = app.stateFilter;
+  $("ctrl-seed").value = app.seed;
+  $("ctrl-agents").value = String(app.nAgents);
+}
+
+function bindEvents() {
+  $("mode-single-btn").addEventListener("click", () => {
+    app.mode = "single"; app.editing = "a";
+    populateMapMetrics(); syncControlsFromState(); update();
+  });
+  $("mode-compare-btn").addEventListener("click", () => {
+    app.mode = "compare";
+    populateMapMetrics(); syncControlsFromState(); update();
+  });
+  $("tab-edit-a").addEventListener("click", () => { app.editing = "a"; syncControlsFromState(); });
+  $("tab-edit-b").addEventListener("click", () => { app.editing = "b"; syncControlsFromState(); });
+  $("copy-ab-btn").addEventListener("click", () => {
+    app.schemeB = { ...app.schemeA, name: app.schemeA.name + " (Alt)" };
+    app.editing = "b"; syncControlsFromState(); update();
+  });
+  $("swap-ab-btn").addEventListener("click", () => {
+    const tmp = app.schemeA; app.schemeA = app.schemeB; app.schemeB = tmp;
+    syncControlsFromState(); update();
+  });
+
+  $("ctrl-preset").addEventListener("change", (e) => {
+    const p = PRESETS[e.target.value];
+    if (!p) return;
+    Object.assign(activeScheme(), p);
+    syncControlsFromState(); update();
+  });
+  $("ctrl-name").addEventListener("input", (e) => {
+    activeScheme().name = e.target.value || GROUPS[activeScheme().group];
+    $("tab-name-a").textContent = app.schemeA.name;
+    $("tab-name-b").textContent = app.schemeB.name;
+    update();
+  });
+  $("ctrl-group-grid").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-group]");
+    if (!btn) return;
+    activeScheme().group = btn.dataset.group;
+    if (btn.dataset.group === "elderly" && activeScheme().min_age < 60) activeScheme().min_age = 60;
+    if (btn.dataset.group === "students" && activeScheme().max_age > 29) activeScheme().max_age = 25;
+    syncControlsFromState(); update();
+  });
+  $("ctrl-residence").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-res]");
+    if (!btn) return;
+    activeScheme().residence = btn.dataset.res;
+    syncControlsFromState(); update();
+  });
+  $("ctrl-min-age").addEventListener("input", (e) => {
+    const v = parseInt(e.target.value, 10);
+    const s = activeScheme();
+    s.min_age = v; if (s.max_age < v) s.max_age = v;
+    syncControlsFromState(); update();
+  });
+  $("ctrl-max-age").addEventListener("input", (e) => {
+    const v = parseInt(e.target.value, 10);
+    const s = activeScheme();
+    s.max_age = v; if (s.min_age > v) s.min_age = v;
+    syncControlsFromState(); update();
+  });
+  $("ctrl-cap").addEventListener("input", (e) => {
+    activeScheme().income_cap = parseInt(e.target.value, 10);
+    $("ctrl-universal").checked = false;
+    syncControlsFromState(); update();
+  });
+  $("ctrl-universal").addEventListener("change", (e) => {
+    activeScheme().income_cap = e.target.checked ? 0 : parseInt($("ctrl-cap").value, 10);
+    syncControlsFromState(); update();
+  });
+  $("ctrl-amount").addEventListener("input", (e) => {
+    activeScheme().amount = parseFloat(e.target.value);
+    syncControlsFromState(); update();
+  });
+  $("ctrl-leakage").addEventListener("input", (e) => {
+    activeScheme().leakage = parseFloat(e.target.value);
+    syncControlsFromState(); update();
+  });
+  $("ctrl-admin").addEventListener("input", (e) => {
+    activeScheme().admin = parseFloat(e.target.value);
+    syncControlsFromState(); update();
+  });
+  $("ctrl-barrier").addEventListener("input", (e) => {
+    activeScheme().barrier = parseFloat(e.target.value);
+    syncControlsFromState(); update();
+  });
+  $("ctrl-state").addEventListener("change", (e) => {
+    app.stateFilter = e.target.value; update();
+  });
+  $("ctrl-seed").addEventListener("change", (e) => {
+    const v = Math.max(1, parseInt(e.target.value, 10) || 2026);
+    app.seed = v; e.target.value = v; update();
+  });
+  $("rand-seed-btn").addEventListener("click", () => {
+    app.seed = Math.floor(1000 + Math.random() * 89999);
+    $("ctrl-seed").value = app.seed; update();
+  });
+  $("ctrl-agents").addEventListener("change", (e) => {
+    app.nAgents = parseInt(e.target.value, 10); update();
+  });
+  $("reset-btn").addEventListener("click", () => {
+    app.schemeA = { ...PRESETS.women_farmers_dbt };
+    app.schemeB = { ...PRESETS.universal_farmers };
+    app.stateFilter = "ALL";
+    app.seed = 2026;
+    app.nAgents = 60000;
+    app.editing = "a";
+    populateMapMetrics(); syncControlsFromState(); update();
+  });
+  $("map-metric").addEventListener("change", (e) => { app.mapMetric = e.target.value; renderMap(); });
+  $("chart-tabs").addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-tab]");
+    if (!btn) return;
+    app.chartTab = btn.dataset.tab;
+    document.querySelectorAll("#chart-tabs button").forEach(b => b.classList.toggle("active", b === btn));
+    renderChart();
+  });
+  $("tbl-search").addEventListener("input", (e) => { app.search = e.target.value.trim().toLowerCase(); renderTable(); });
+  $("tbl-region").addEventListener("change", (e) => { app.regionFilter = e.target.value; renderTable(); });
+
+  // Brief modal & exports
+  $("open-brief-btn").addEventListener("click", openBriefModal);
+  $("close-brief-btn").addEventListener("click", () => $("brief-modal").classList.remove("open"));
+  $("brief-modal").addEventListener("click", (e) => { if (e.target === $("brief-modal")) $("brief-modal").classList.remove("open"); });
+  $("print-brief-btn").addEventListener("click", () => { populatePrintRoot(); window.print(); });
+  $("download-brief-btn").addEventListener("click", downloadBriefHtml);
+  $("export-csv-btn").addEventListener("click", exportCsvFile);
+  $("export-json-btn").addEventListener("click", exportJsonFile);
+  window.addEventListener("beforeprint", populatePrintRoot);
+  window.addEventListener("keydown", (e) => { if (e.key === "Escape") $("brief-modal").classList.remove("open"); });
+}
+
+/* =====================================================================
+   MAIN UPDATE CYCLE
+   ===================================================================== */
+function update() {
+  const t0 = performance.now();
+  ensurePopulation();
+
+  if (app.mode === "compare") {
+    app.lastCompare = compareSchemes(app.pop, app.schemeA, app.schemeB, app.stateFilter);
+    app.lastSingle = app.lastCompare.a;
+  } else {
+    app.lastCompare = null;
+    app.lastSingle = evaluateScheme(app.pop, app.schemeA, app.stateFilter, false);
+  }
+  const dt = performance.now() - t0;
+
+  $("cohort-summary").textContent = `${app.nAgents.toLocaleString("en-IN")} (~${(app.pop.totalAdultM / 10).toFixed(1)} Cr adults; ~${(app.pop.totalPopM / 10).toFixed(1)} Cr total illustrative)`;
+  $("seed-pill").textContent = `Seed #${app.seed}`;
+  $("perf-ms").textContent = `${dt.toFixed(1)} ms`;
+
+  const sp = $("scope-pill");
+  if (app.stateFilter === "ALL") {
+    sp.innerHTML = `Scope: All India (36)`;
+  } else {
+    const st = STATES[STATE_INDEX[app.stateFilter]];
+    sp.innerHTML = `Scope: ${escHtml(st.name)} <button id="clear-scope-btn" aria-label="Back to All India" title="Back to All India">×</button>`;
+    $("clear-scope-btn").addEventListener("click", () => { app.stateFilter = "ALL"; syncControlsFromState(); update(); });
+  }
+
+  renderKpis();
+  renderCompareCard();
+  renderMap();
+  renderChart();
+  renderDiagnostics();
+  renderTable();
+}
+
+function deltaPill(valStr, cls) {
+  return `<span class="kpi-delta ${cls}">Δ ${valStr}</span>`;
+}
+
+function renderKpis() {
+  const res = app.lastSingle;
+  const t = res.totals;
+  const cmp = app.lastCompare;
+  const d = cmp ? cmp.deltas : null;
+  const labelPrefix = cmp ? "A: " : "";
+
+  const cards = [
+    {
+      cls: "", lbl: `${labelPrefix}Beneficiaries Reached`,
+      val: fmtCount(t.beneficiaries),
+      sub: `${t.coverage_pct.toFixed(1)}% of scope · n=${res.sample_n.toLocaleString("en-IN")}`,
+      delta: d ? deltaPill(`${fmtCount(d.beneficiaries, true)} (${d.coverage_pp >= 0 ? "+" : ""}${d.coverage_pp.toFixed(1)}pp)`, "d-neu") : ""
+    },
+    {
+      cls: "warn", lbl: `${labelPrefix}Excluded Eligible`,
+      val: fmtCount(t.excluded),
+      sub: `${t.exclusion_rate_pct.toFixed(1)}% Type I error rate`,
+      delta: d ? deltaPill(fmtCount(d.excluded, true), d.excluded <= 0 ? "d-good" : "d-bad") : ""
+    },
+    {
+      cls: "gold", lbl: `${labelPrefix}Annual Gross Cost`,
+      val: fmtCrShort(t.gross_cr),
+      sub: `${fmtCr(t.monthly_gross_cr)}/mo`,
+      delta: d ? deltaPill(fmtCrShort(d.gross_cr, true), d.gross_cr <= 0 ? "d-good" : "d-bad") : ""
+    },
+    {
+      cls: "warn", lbl: `${labelPrefix}Leakage + Admin`,
+      val: fmtCrShort(t.leakage_cr + t.admin_cr),
+      sub: `${t.delivery_efficiency_pct.toFixed(1)}% net to citizens`,
+      delta: d ? deltaPill(`${fmtCrShort(d.leakage_cr + d.admin_cr, true)} (${d.delivery_efficiency_pp >= 0 ? "+" : ""}${d.delivery_efficiency_pp.toFixed(1)}pp eff)`, d.delivery_efficiency_pp >= 0 ? "d-good" : "d-bad") : ""
+    },
+    {
+      cls: cmp ? "indigo" : "", lbl: `${labelPrefix}Bottom-40% Share`,
+      val: `${t.bottom40_share_pct.toFixed(1)}%`,
+      sub: `Poorest Q1–Q2 · Q5 gets ${t.top20_share_pct.toFixed(1)}%`,
+      delta: d ? deltaPill(`${d.bottom40_share_pp >= 0 ? "+" : ""}${d.bottom40_share_pp.toFixed(1)} pp`, d.bottom40_share_pp >= 0 ? "d-good" : "d-bad") : ""
+    }
+  ];
+
+  $("kpi-grid").innerHTML = cards.map(c =>
+    `<div class="kpi ${c.cls}"><div class="kpi-lbl">${c.lbl}</div><div class="kpi-val num">${c.val}</div><div class="kpi-sub num">${c.sub}</div>${c.delta}</div>`
+  ).join("");
+}
+
+function schemeLine(s) {
+  const cap = s.income_cap <= 0 ? "Universal" : `≤${fmtINR(s.income_cap)}`;
+  return `${GROUPS[s.group]} · ${s.residence} · ${s.min_age}–${s.max_age}y · ${fmtINR(s.amount)}/mo · ${cap} · L:${s.leakage.toFixed(1)}%`;
+}
+
+function renderCompareCard() {
+  const card = $("compare-card");
+  if (!app.lastCompare) { card.style.display = "none"; return; }
+  card.style.display = "block";
+  const { a, b, deltas: d, overlap: ov } = app.lastCompare;
+  const totalScope = Math.max(1, a.totals.adult_scope);
+  const pBoth = (ov.both / totalScope) * 100;
+  const pA = (ov.a_only / totalScope) * 100;
+  const pB = (ov.b_only / totalScope) * 100;
+  const pNone = Math.max(0, 100 - pBoth - pA - pB);
+
+  const benDir = d.beneficiaries > 0 ? `${fmtCount(d.beneficiaries)} more` : (d.beneficiaries < 0 ? `${fmtCount(-d.beneficiaries)} fewer` : "the same");
+  const costDir = d.gross_cr > 0 ? `${fmtCr(d.gross_cr)} higher` : (d.gross_cr < 0 ? `${fmtCr(-d.gross_cr)} lower` : "identical");
+  const b40Dir = d.bottom40_share_pp >= 0 ? `+${d.bottom40_share_pp.toFixed(1)} pp more progressive` : `${d.bottom40_share_pp.toFixed(1)} pp less progressive`;
+
+  card.innerHTML = `
+    <div class="card-head" style="margin-bottom:8px;">
+      <div class="card-title">Head-to-Head Counterfactual · Exact Same Cohort (n=${a.sample_n.toLocaleString("en-IN")})</div>
+      <div class="card-sub">Zero Monte Carlo noise difference — every synthetic adult evaluated under both A &amp; B</div>
+    </div>
+    <div class="cmp-badges">
+      <div class="cmp-box a">
+        <div class="cb-title">A · ${escHtml(a.scheme.name)}</div>
+        <div class="cb-meta">${escHtml(schemeLine(a.scheme))}</div>
+        <div class="cb-meta num" style="margin-top:3px;color:var(--ink);"><b>${fmtCount(a.totals.beneficiaries)}</b> reached · <b>${fmtCr(a.totals.gross_cr)}</b>/yr · B40: <b>${a.totals.bottom40_share_pct.toFixed(1)}%</b></div>
+      </div>
+      <div class="cmp-vs">vs</div>
+      <div class="cmp-box b">
+        <div class="cb-title">B · ${escHtml(b.scheme.name)}</div>
+        <div class="cb-meta">${escHtml(schemeLine(b.scheme))}</div>
+        <div class="cb-meta num" style="margin-top:3px;color:var(--ink);"><b>${fmtCount(b.totals.beneficiaries)}</b> reached · <b>${fmtCr(b.totals.gross_cr)}</b>/yr · B40: <b>${b.totals.bottom40_share_pct.toFixed(1)}%</b></div>
+      </div>
+    </div>
+    <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--muted);">Adult Population Coverage Overlap</div>
+    <div class="overlap-bar">
+      <div class="ov-seg ov-both" style="width:${pBoth.toFixed(2)}%">${pBoth >= 7 ? pBoth.toFixed(0)+"%" : ""}</div>
+      <div class="ov-seg ov-a" style="width:${pA.toFixed(2)}%">${pA >= 7 ? pA.toFixed(0)+"%" : ""}</div>
+      <div class="ov-seg ov-b" style="width:${pB.toFixed(2)}%">${pB >= 7 ? pB.toFixed(0)+"%" : ""}</div>
+      <div class="ov-seg ov-none" style="width:${pNone.toFixed(2)}%">${pNone >= 10 ? pNone.toFixed(0)+"%" : ""}</div>
+    </div>
+    <div class="overlap-legend num">
+      <span><i class="legend-dot" style="background:#334155"></i>Both A &amp; B: <b>${fmtCount(ov.both)}</b> (${pBoth.toFixed(1)}%)</span>
+      <span><i class="legend-dot" style="background:var(--teal)"></i>A only (lose under B): <b>${fmtCount(ov.a_only)}</b> (${pA.toFixed(1)}%)</span>
+      <span><i class="legend-dot" style="background:var(--indigo)"></i>B only (gain under B): <b>${fmtCount(ov.b_only)}</b> (${pB.toFixed(1)}%)</span>
+      <span><i class="legend-dot" style="background:#cbd5e1"></i>Neither: <b>${fmtCount(ov.neither)}</b> (${pNone.toFixed(1)}%)</span>
+    </div>
+    <div class="verdict-line"><strong>Trade-off summary:</strong> Switching from <b>${escHtml(a.scheme.name)}</b> to <b>${escHtml(b.scheme.name)}</b> covers <b>${benDir}</b> adults at <b>${costDir}</b> annual gross cost, and is <b>${b40Dir}</b> (Q1–Q2 share).</div>
+  `;
+}
+
+/* =====================================================================
+   INDIA 9x9 CARTOGRAM TILE MAP (ALL 36 STATES & UTs)
+   ===================================================================== */
+function renderMap() {
+  const svg = $("india-map");
+  // Map always draws all 36 states from full evaluation if filtered so context stays rich
+  const fullRes = app.stateFilter === "ALL"
+    ? app.lastSingle
+    : evaluateScheme(app.pop, app.schemeA, "ALL", false);
+  const fullCmp = (app.mode === "compare")
+    ? (app.stateFilter === "ALL" ? app.lastCompare : compareSchemes(app.pop, app.schemeA, app.schemeB, "ALL"))
+    : null;
+
+  const byCode = Object.fromEntries(fullRes.states.map(r => [r.code, r]));
+  const deltaByCode = fullCmp ? Object.fromEntries(fullCmp.per_state_delta.map(r => [r.code, r])) : null;
+  const metric = app.mapMetric;
+  const isDelta = metric.startsWith("delta_") && deltaByCode !== null;
+
+  const vals = STATES.map(s => {
+    if (isDelta) return deltaByCode[s.code][metric];
+    return byCode[s.code][metric];
+  });
+  let minV = Math.min(...vals), maxV = Math.max(...vals);
+  if (minV === maxV) maxV = minV + 1;
+  const maxAbs = Math.max(Math.abs(minV), Math.abs(maxV), 1e-6);
+
+  // Legend ramp
+  if (isDelta) {
+    $("legend-ramp").style.background = "linear-gradient(90deg, #b91c1c 0%, #f1f5f9 50%, #0f766e 100%)";
+    if (metric === "delta_gross_cr") {
+      $("legend-ramp").style.background = "linear-gradient(90deg, #0f766e 0%, #f1f5f9 50%, #b91c1c 100%)";
+      $("legend-min").textContent = fmtCrShort(-maxAbs, true);
+      $("legend-max").textContent = fmtCrShort(maxAbs, true);
+    } else {
+      $("legend-min").textContent = fmtCount(-maxAbs, true);
+      $("legend-max").textContent = fmtCount(maxAbs, true);
+    }
+  } else if (metric === "coverage_pct") {
+    $("legend-ramp").style.background = "linear-gradient(90deg, #eef6f5 0%, #0f766e 100%)";
+    $("legend-min").textContent = `${minV.toFixed(1)}%`;
+    $("legend-max").textContent = `${maxV.toFixed(1)}%`;
+  } else if (metric === "eff_leakage_pct") {
+    $("legend-ramp").style.background = "linear-gradient(90deg, #fef3c7 0%, #b91c1c 100%)";
+    $("legend-min").textContent = `${minV.toFixed(1)}%`;
+    $("legend-max").textContent = `${maxV.toFixed(1)}%`;
+  } else if (metric === "excluded") {
+    $("legend-ramp").style.background = "linear-gradient(90deg, #fff1f2 0%, #be123c 100%)";
+    $("legend-min").textContent = fmtCount(minV);
+    $("legend-max").textContent = fmtCount(maxV);
+  } else {
+    $("legend-ramp").style.background = "linear-gradient(90deg, #fef9e7 0%, #b45309 100%)";
+    $("legend-min").textContent = fmtCrShort(minV);
+    $("legend-max").textContent = fmtCrShort(maxV);
+  }
+
+  const cellW = 57, cellH = 52, gap = 5, ox = 8, oy = 14;
+  let markup = `
+    <rect x="0" y="0" width="568" height="532" rx="10" fill="#f9f8f4" stroke="#ebe8df"/>
+    <text x="20" y="425" font-size="9" font-weight="700" fill="#94a3b8" letter-spacing="1.4">ARABIAN SEA</text>
+    <text x="355" y="425" font-size="9" font-weight="700" fill="#94a3b8" letter-spacing="1.4">BAY OF BENGAL</text>
+    <text x="394" y="162" font-size="8.5" font-weight="700" fill="#94a3b8" letter-spacing="1.2">NORTHEAST</text>
+    <line x1="340" y1="180" x2="340" y2="395" stroke="#e2dfd5" stroke-dasharray="3,4"/>
+    <circle cx="468" cy="24" r="3" fill="#4338ca"/>
+    <text x="475" y="27.5" font-size="9" font-weight="700" fill="#64748b">Union Territory</text>
+    <text x="284" y="520" text-anchor="middle" font-size="8.5" fill="#94a3b8">Illustrative cartogram tile map (not to geographic scale) · 28 States + 8 UTs</text>
+  `;
+
+  STATES.forEach((s, i) => {
+    const v = vals[i];
+    let fill, txtShort;
+    if (isDelta) {
+      const t = v / maxAbs;
+      if (metric === "delta_gross_cr") {
+        fill = t >= 0 ? lerpColor("#f1f5f9", "#b91c1c", t) : lerpColor("#f1f5f9", "#0f766e", -t);
+        txtShort = Math.abs(v) >= 1000 ? `${v > 0 ? "+" : "−"}${(Math.abs(v)/1000).toFixed(0)}k` : `${v > 0 ? "+" : ""}${Math.round(v)}`;
+      } else {
+        fill = t >= 0 ? lerpColor("#f1f5f9", "#0f766e", t) : lerpColor("#f1f5f9", "#b91c1c", -t);
+        txtShort = Math.abs(v) >= 1e7 ? `${v > 0 ? "+" : "−"}${(Math.abs(v)/1e7).toFixed(1)}C` : `${v > 0 ? "+" : "−"}${(Math.abs(v)/1e5).toFixed(0)}L`;
+      }
+    } else {
+      const t = (v - minV) / (maxV - minV);
+      if (metric === "coverage_pct") { fill = lerpColor("#eef6f5", "#0f766e", t); txtShort = `${v.toFixed(0)}%`; }
+      else if (metric === "eff_leakage_pct") { fill = lerpColor("#fef3c7", "#b91c1c", t); txtShort = `${v.toFixed(1)}%`; }
+      else if (metric === "excluded") { fill = lerpColor("#fff1f2", "#be123c", t); txtShort = v >= 1e7 ? `${(v/1e7).toFixed(1)}C` : (v >= 1e5 ? `${(v/1e5).toFixed(0)}L` : `${(v/1e3).toFixed(0)}k`); }
+      else { fill = lerpColor("#fef9e7", "#b45309", t); txtShort = v >= 1e4 ? `${(v/1000).toFixed(0)}k` : `${Math.round(v)}`; }
+    }
+
+    const dark = luminance(fill) < 145;
+    const textCol = dark ? "#ffffff" : "#0f172a";
+    const subCol = dark ? "rgba(255,255,255,0.85)" : "#475569";
+    const x = ox + s.tx * (cellW + gap);
+    const y = oy + s.ty * (cellH + gap);
+    const isSel = app.stateFilter === s.code;
+    const dim = app.stateFilter !== "ALL" && !isSel;
+
+    markup += `<g class="tile-g ${isSel ? "selected" : ""}" data-code="${s.code}" opacity="${dim ? 0.42 : 1}">
+      <rect class="tile-rect" x="${x}" y="${y}" width="${cellW}" height="${cellH}" rx="7" fill="${fill}" stroke="${isSel ? "#d97706" : (dark ? "rgba(255,255,255,0.28)" : "#cbd5e1")}" stroke-width="${isSel ? 3 : 1}"/>
+      <text x="${x + cellW/2}" y="${y + 22}" text-anchor="middle" font-size="12" font-weight="800" fill="${textCol}">${s.code}</text>
+      <text x="${x + cellW/2}" y="${y + 38}" text-anchor="middle" font-size="9.5" font-weight="600" fill="${subCol}">${txtShort}</text>
+      ${s.type === "ut" ? `<circle cx="${x + cellW - 7}" cy="${y + 7}" r="2.6" fill="${dark ? "#fde68a" : "#4338ca"}"/>` : ""}
+    </g>`;
+  });
+
+  svg.innerHTML = markup;
+
+  svg.querySelectorAll(".tile-g").forEach(g => {
+    const code = g.dataset.code;
+    g.addEventListener("click", () => {
+      app.stateFilter = app.stateFilter === code ? "ALL" : code;
+      syncControlsFromState(); update();
+    });
+    g.addEventListener("mouseenter", (e) => showMapTooltip(e, byCode[code], deltaByCode ? deltaByCode[code] : null));
+    g.addEventListener("mousemove", moveTooltip);
+    g.addEventListener("mouseleave", hideTooltip);
+  });
+}
+
+function showMapTooltip(e, row, dRow) {
+  const tt = $("tooltip");
+  const deltaHtml = dRow ? `
+    <div class="tt-row" style="margin-top:4px;border-top:1px solid rgba(255,255,255,0.15);padding-top:3px;"><span>Δ Beneficiaries (B−A)</span><b>${fmtCount(dRow.delta_beneficiaries, true)}</b></div>
+    <div class="tt-row"><span>Δ Gross Cost (B−A)</span><b>${fmtCr(dRow.delta_gross_cr, true)}</b></div>` : "";
+  tt.innerHTML = `
+    <div class="tt-head"><span>${escHtml(row.name)}</span><span class="tt-tag">${row.type === "ut" ? "UT" : row.region}</span></div>
+    <div class="tt-row"><span>Adults (illustrative)</span><b>${fmtCount(row.adult_scope)}</b></div>
+    <div class="tt-row"><span>Eligible pool</span><b>${fmtCount(row.eligible)}</b></div>
+    <div class="tt-row"><span>Beneficiaries</span><b>${fmtCount(row.beneficiaries)} (${row.coverage_pct.toFixed(1)}%)</b></div>
+    <div class="tt-row"><span>Excluded eligible</span><b>${fmtCount(row.excluded)} (${row.exclusion_rate_pct.toFixed(1)}%)</b></div>
+    <div class="tt-row"><span>Annual gross cost</span><b>${fmtCr(row.gross_cr)}</b></div>
+    <div class="tt-row"><span>Est. leakage</span><b>${fmtCr(row.leakage_cr)} (${row.eff_leakage_pct.toFixed(1)}%)</b></div>
+    ${deltaHtml}
+    <div class="tt-foot">Sample n=${row.sample_n.toLocaleString("en-IN")} synthetic adults · Click to filter</div>
+  `;
+  tt.style.display = "block";
+  moveTooltip(e);
+}
+function moveTooltip(e) {
+  const tt = $("tooltip");
+  const pad = 14;
+  let lx = e.clientX + pad, ly = e.clientY + pad;
+  const rect = tt.getBoundingClientRect();
+  if (lx + rect.width > window.innerWidth - 10) lx = e.clientX - rect.width - pad;
+  if (ly + rect.height > window.innerHeight - 10) ly = e.clientY - rect.height - pad;
+  tt.style.left = `${lx}px`; tt.style.top = `${ly}px`;
+}
+function hideTooltip() { $("tooltip").style.display = "none"; }
+
+/* =====================================================================
+   PURE-SVG ANALYTICAL CHARTS (4 TABS)
+   ===================================================================== */
+function renderChart() {
+  const box = $("chart-box");
+  const note = $("chart-note");
+  const res = app.lastSingle;
+  const cmp = app.lastCompare;
+
+  if (app.chartTab === "flow") {
+    $("chart-title").textContent = "Rupee Flow Breakdown";
+    $("chart-subtitle").textContent = "Where every ₹100 budgeted actually goes (annual ₹ Cr)";
+    const items = cmp ? [
+      { label: `A: ${cmp.a.scheme.name.slice(0,22)}`, t: cmp.a.totals },
+      { label: `B: ${cmp.b.scheme.name.slice(0,22)}`, t: cmp.b.totals }
+    ] : [{ label: res.scheme.name.slice(0,30), t: res.totals }];
+    const maxG = Math.max(...items.map(x => x.t.gross_cr), 1);
+
+    let rowsSvg = items.map((it, idx) => {
+      const y = idx * 82 + 18;
+      const bw = Math.max(8, (it.t.gross_cr / maxG) * 410);
+      const wd = it.t.gross_cr > 0 ? (it.t.direct_cr / it.t.gross_cr) * bw : 0;
+      const wl = it.t.gross_cr > 0 ? (it.t.leakage_cr / it.t.gross_cr) * bw : 0;
+      const wa = Math.max(0, bw - wd - wl);
+      return `
+        <text x="8" y="${y}" font-size="11.5" font-weight="700" fill="#111c2d">${escHtml(it.label)}</text>
+        <text x="422" y="${y}" text-anchor="end" font-size="11" font-weight="700" fill="#475569">${fmtCr(it.t.gross_cr)}</text>
+        <rect x="8" y="${y + 8}" width="${bw.toFixed(1)}" height="32" rx="6" fill="#e2e8f0"/>
+        <rect x="8" y="${y + 8}" width="${wd.toFixed(1)}" height="32" rx="5" fill="#0f766e"/>
+        <rect x="${(8 + wd).toFixed(1)}" y="${y + 8}" width="${wl.toFixed(1)}" height="32" fill="#b91c1c"/>
+        <rect x="${(8 + wd + wl).toFixed(1)}" y="${y + 8}" width="${wa.toFixed(1)}" height="32" fill="#d97706"/>
+        <text x="8" y="${y + 56}" font-size="9.6" fill="#0f766e" font-weight="700">Net: ${fmtCrShort(it.t.direct_cr)} (${it.t.delivery_efficiency_pct.toFixed(1)}%)</text>
+        <text x="215" y="${y + 56}" text-anchor="middle" font-size="9.6" fill="#b91c1c" font-weight="700">Leak: ${fmtCrShort(it.t.leakage_cr)} (${it.t.leakage_share_of_gross_pct.toFixed(1)}%)</text>
+        <text x="422" y="${y + 56}" text-anchor="end" font-size="9.6" fill="#b45309" font-weight="700">Admin: ${fmtCrShort(it.t.admin_cr)} (${it.t.admin_share_of_gross_pct.toFixed(1)}%)</text>
+      `;
+    }).join("");
+
+    const tA = res.totals;
+    box.innerHTML = `
+      <svg width="100%" viewBox="0 0 430 ${items.length * 82 + 24}">${rowsSvg}</svg>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px;">
+        <div style="background:var(--teal-soft);border:1px solid #99d5cf;border-radius:7px;padding:7px 9px;">
+          <div style="font-size:10px;color:var(--teal);font-weight:700;text-transform:uppercase;">Per ₹100 → Citizens</div>
+          <div class="num" style="font-size:17px;font-weight:800;color:var(--teal);">₹${tA.delivery_efficiency_pct.toFixed(1)}</div>
+        </div>
+        <div style="background:var(--crimson-soft);border:1px solid #fca5a5;border-radius:7px;padding:7px 9px;">
+          <div style="font-size:10px;color:var(--crimson);font-weight:700;text-transform:uppercase;">Per ₹100 → Leakage</div>
+          <div class="num" style="font-size:17px;font-weight:800;color:var(--crimson);">₹${tA.leakage_share_of_gross_pct.toFixed(1)}</div>
+        </div>
+        <div style="background:var(--gold-soft);border:1px solid var(--gold-border);border-radius:7px;padding:7px 9px;">
+          <div style="font-size:10px;color:var(--gold);font-weight:700;text-transform:uppercase;">Per ₹100 → Admin</div>
+          <div class="num" style="font-size:17px;font-weight:800;color:var(--gold);">₹${tA.admin_share_of_gross_pct.toFixed(1)}</div>
+        </div>
+      </div>
+    `;
+    note.textContent = "Formula: Direct = Beneficiaries × Monthly Amount × 12; Leakage = Direct × min(60%, Base% × State Risk); Admin = (Direct + Leakage) × Admin%.";
+  } else if (app.chartTab === "quintiles") {
+    $("chart-title").textContent = "Income Quintile Incidence";
+    $("chart-subtitle").textContent = "Share of direct benefit rupees reaching Q1 (poorest 20%) to Q5 (richest 20%)";
+    const cuts = app.pop.quintileCutoffs;
+    const maxPct = Math.max(
+      40,
+      ...res.quintiles.map(q => q.share_of_direct_pct),
+      ...(cmp ? cmp.b.quintiles.map(q => q.share_of_direct_pct) : [0])
+    );
+    const scale = 155 / maxPct;
+    const bars = res.quintiles.map((q, i) => {
+      const gx = 32 + i * 79;
+      if (cmp) {
+        const qb = cmp.b.quintiles[i];
+        const ha = q.share_of_direct_pct * scale;
+        const hb = qb.share_of_direct_pct * scale;
+        return `
+          <rect x="${gx}" y="${(190 - ha).toFixed(1)}" width="24" height="${Math.max(1,ha).toFixed(1)}" rx="3" fill="#0f766e"/>
+          <text x="${gx + 12}" y="${(185 - ha).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0f766e">${q.share_of_direct_pct.toFixed(0)}%</text>
+          <rect x="${gx + 26}" y="${(190 - hb).toFixed(1)}" width="24" height="${Math.max(1,hb).toFixed(1)}" rx="3" fill="#4338ca"/>
+          <text x="${gx + 38}" y="${(185 - hb).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4338ca">${qb.share_of_direct_pct.toFixed(0)}%</text>
+          <text x="${gx + 25}" y="206" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111c2d">Q${i+1}</text>
+          <text x="${gx + 25}" y="218" text-anchor="middle" font-size="8" fill="#64748b">${i < 4 ? "≤"+fmtINR(cuts[i]) : ">"+fmtINR(cuts[3])}</text>
+        `;
+      }
+      const h = q.share_of_direct_pct * scale;
+      const col = i < 2 ? "#0f766e" : (i < 4 ? "#64748b" : "#b45309");
+      return `
+        <rect x="${gx + 7}" y="${(190 - h).toFixed(1)}" width="38" height="${Math.max(1.5,h).toFixed(1)}" rx="4" fill="${col}"/>
+        <text x="${gx + 26}" y="${(184 - h).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#111c2d">${q.share_of_direct_pct.toFixed(1)}%</text>
+        <text x="${gx + 26}" y="206" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111c2d">Q${i+1} ${["Poor","Lower","Mid","Upper","Rich"][i]}</text>
+        <text x="${gx + 26}" y="219" text-anchor="middle" font-size="8.2" fill="#64748b">${i < 4 ? "≤"+fmtINR(cuts[i]) : ">"+fmtINR(cuts[3])}</text>
+      `;
+    }).join("");
+    const leg = cmp
+      ? `<text x="32" y="15" font-size="9.5" font-weight="700" fill="#0f766e">■ Scheme A</text><text x="115" y="15" font-size="9.5" font-weight="700" fill="#4338ca">■ Scheme B</text>`
+      : `<text x="32" y="15" font-size="9.5" font-weight="700" fill="#0f766e">■ Bottom 40% (target)</text><text x="155" y="15" font-size="9.5" font-weight="700" fill="#b45309">■ Richest Q5 (inclusion error)</text>`;
+    box.innerHTML = `<svg width="100%" viewBox="0 0 435 232">
+      ${leg}
+      <line x1="22" y1="190" x2="425" y2="190" stroke="#cbd5e1" stroke-width="1.2"/>
+      ${bars}
+    </svg>`;
+    note.textContent = "National monthly HH income quintiles are computed from the weighted synthetic cohort so Q1+Q2 represents the poorest 40% of Indian adults.";
+  } else if (app.chartTab === "top") {
+    $("chart-title").textContent = "Top 10 States/UTs";
+    $("chart-subtitle").textContent = app.topMetric === "gross_cr" ? "Ranked by annual gross fiscal cost (₹ Cr)" : "Ranked by excluded eligible adults (Type I error)";
+    const full = app.stateFilter === "ALL" ? res : evaluateScheme(app.pop, app.schemeA, "ALL", false);
+    const top = [...full.states].sort((a, b) => b[app.topMetric] - a[app.topMetric]).slice(0, 10);
+    const maxV = Math.max(...top.map(r => r[app.topMetric]), 1);
+    const fill = app.topMetric === "gross_cr" ? "#b45309" : "#b91c1c";
+    const rows = top.map((r, idx) => {
+      const y = idx * 23 + 6;
+      const w = Math.max(2, (r[app.topMetric] / maxV) * 215);
+      const lbl = app.topMetric === "gross_cr" ? fmtCrShort(r.gross_cr) : fmtCount(r.excluded);
+      return `
+        <text x="2" y="${y + 13}" font-size="10.2" font-weight="600" fill="#111c2d">${r.code} · ${escHtml(r.name.slice(0,14))}</text>
+        <rect x="130" y="${y + 2}" width="${w.toFixed(1)}" height="14" rx="3" fill="${fill}" opacity="${(1 - idx * 0.05).toFixed(2)}"/>
+        <text x="${(136 + w).toFixed(1)}" y="${y + 13}" font-size="9.5" font-weight="700" fill="#334155">${lbl}</text>
+      `;
+    }).join("");
+    box.innerHTML = `
+      <div style="display:flex;gap:6px;margin-bottom:6px;">
+        <button id="top-cost-btn" class="btn btn-xs ${app.topMetric === "gross_cr" ? "btn-gold" : "btn-outline"}" type="button">Fiscal Cost</button>
+        <button id="top-excl-btn" class="btn btn-xs ${app.topMetric === "excluded" ? "btn-gold" : "btn-outline"}" type="button">Excluded Eligible</button>
+      </div>
+      <svg width="100%" viewBox="0 0 430 238">${rows}</svg>
+    `;
+    $("top-cost-btn").addEventListener("click", () => { app.topMetric = "gross_cr"; renderChart(); });
+    $("top-excl-btn").addEventListener("click", () => { app.topMetric = "excluded"; renderChart(); });
+    note.textContent = "All-India ranking shown even when a single state is selected so you can compare against national peers.";
+  } else {
+    $("chart-title").textContent = "Live Policy Sensitivity Sweep";
+    $("chart-subtitle").textContent = app.sensLever === "leakage"
+      ? "Impact of Leakage rate (0%→20%) on annual gross cost (holding Scheme A levers fixed)"
+      : "Impact of e-KYC Barrier (0×→2×) on excluded eligible adults (Scheme A)";
+    const pts = app.sensLever === "leakage" ? [0, 5, 10, 15, 20] : [0, 0.5, 1.0, 1.5, 2.0];
+    const evals = pts.map(p => {
+      const sc = { ...app.schemeA };
+      if (app.sensLever === "leakage") sc.leakage = p; else sc.barrier = p;
+      const ev = evaluateScheme(app.pop, sc, app.stateFilter, false);
+      return { p, val: app.sensLever === "leakage" ? ev.totals.gross_cr : ev.totals.excluded };
+    });
+    const maxV = Math.max(...evals.map(x => x.val), 1) * 1.12;
+    const minV = Math.min(...evals.map(x => x.val)) * (app.sensLever === "leakage" ? 0.85 : 0);
+    const span = Math.max(maxV - minV, 1);
+    const coords = evals.map((e, i) => {
+      const x = 48 + i * 86;
+      const y = 175 - ((e.val - minV) / span) * 140;
+      return { ...e, x, y };
+    });
+    const poly = coords.map(c => `${c.x},${c.y.toFixed(1)}`).join(" ");
+    const stroke = app.sensLever === "leakage" ? "#0f766e" : "#b91c1c";
+    const dots = coords.map(c => {
+      const lbl = app.sensLever === "leakage" ? fmtCrShort(c.val) : fmtCount(c.val);
+      const xLbl = app.sensLever === "leakage" ? `${c.p}%` : `${c.p.toFixed(1)}×`;
+      const isCur = app.sensLever === "leakage"
+        ? Math.abs(app.schemeA.leakage - c.p) < 0.25
+        : Math.abs(app.schemeA.barrier - c.p) < 0.06;
+      return `
+        <circle cx="${c.x}" cy="${c.y.toFixed(1)}" r="${isCur ? 7 : 5}" fill="${isCur ? "#d97706" : stroke}" stroke="#fff" stroke-width="2"/>
+        <text x="${c.x}" y="${(c.y - 12).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111c2d">${lbl}</text>
+        <text x="${c.x}" y="198" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">${xLbl}</text>
+      `;
+    }).join("");
+    box.innerHTML = `
+      <div style="display:flex;gap:6px;margin-bottom:6px;">
+        <button id="sens-leak-btn" class="btn btn-xs ${app.sensLever === "leakage" ? "btn-gold" : "btn-outline"}" type="button">Leakage → Cost</button>
+        <button id="sens-bar-btn" class="btn btn-xs ${app.sensLever === "barrier" ? "btn-gold" : "btn-outline"}" type="button">e-KYC Barrier → Excluded</button>
+      </div>
+      <svg width="100%" viewBox="0 0 430 212">
+        <line x1="36" y1="175" x2="408" y2="175" stroke="#cbd5e1"/>
+        <line x1="36" y1="35" x2="408" y2="35" stroke="#eceae3" stroke-dasharray="3,3"/>
+        <line x1="36" y1="105" x2="408" y2="105" stroke="#eceae3" stroke-dasharray="3,3"/>
+        <polyline points="${poly}" fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        ${dots}
+      </svg>
+    `;
+    $("sens-leak-btn").addEventListener("click", () => { app.sensLever = "leakage"; renderChart(); });
+    $("sens-bar-btn").addEventListener("click", () => { app.sensLever = "barrier"; renderChart(); });
+    note.textContent = "Gold marker highlights your current Scheme A setting (when aligned with a grid point). Every point re-runs the full microsimulation live.";
+  }
+}
+
+function renderDiagnostics() {
+  const diags = app.lastSingle.diagnostics;
+  $("diag-grid").innerHTML = diags.map(d =>
+    `<div class="diag-item ${d.level}"><b>${escHtml(d.title)}</b><span>${escHtml(d.text)}</span></div>`
+  ).join("");
+}
+
+/* =====================================================================
+   SORTABLE, SEARCHABLE 36-JURISDICTION TABLE
+   ===================================================================== */
+function renderTable() {
+  const res = app.stateFilter === "ALL"
+    ? app.lastSingle
+    : evaluateScheme(app.pop, app.schemeA, "ALL", false);
+  const cmp = app.mode === "compare"
+    ? (app.stateFilter === "ALL" ? app.lastCompare : compareSchemes(app.pop, app.schemeA, app.schemeB, "ALL"))
+    : null;
+  const deltaMap = cmp ? Object.fromEntries(cmp.per_state_delta.map(d => [d.code, d])) : null;
+
+  const cols = [
+    { key:"code", lbl:"Code", left:true },
+    { key:"name", lbl:"State / UT", left:true },
+    { key:"adult_scope", lbl:"Adults (18+)" },
+    { key:"eligible", lbl:"Eligible" },
+    { key:"beneficiaries", lbl:"Beneficiaries" },
+    { key:"excluded", lbl:"Excluded" },
+    { key:"coverage_pct", lbl:"Cov %" },
+    { key:"gross_cr", lbl:"Gross ₹Cr" },
+    { key:"eff_leakage_pct", lbl:"Leak %" }
+  ];
+  if (cmp) cols.push({ key:"delta_gross_cr", lbl:"Δ Cost ₹Cr" });
+
+  $("state-thead").innerHTML = `<tr>${cols.map(c =>
+    `<th class="${c.left ? "left" : ""}" data-col="${c.key}">${c.lbl}${app.sortCol === c.key ? `<span class="sort-ind">${app.sortDir === "asc" ? "▲" : "▼"}</span>` : ""}</th>`
+  ).join("")}</tr>`;
+  $("state-thead").querySelectorAll("th").forEach(th => {
+    th.addEventListener("click", () => {
+      const k = th.dataset.col;
+      if (app.sortCol === k) app.sortDir = app.sortDir === "asc" ? "desc" : "asc";
+      else { app.sortCol = k; app.sortDir = (k === "code" || k === "name") ? "asc" : "desc"; }
+      renderTable();
+    });
+  });
+
+  let rows = res.states.filter(r => {
+    if (app.regionFilter !== "ALL" && r.region !== app.regionFilter) return false;
+    if (app.search && !(r.name.toLowerCase().includes(app.search) || r.code.toLowerCase().includes(app.search))) return false;
+    return true;
+  }).map(r => deltaMap ? { ...r, delta_gross_cr: deltaMap[r.code].delta_gross_cr } : r);
+
+  rows.sort((a, b) => {
+    const va = a[app.sortCol], vb = b[app.sortCol];
+    const cmpv = typeof va === "string" ? va.localeCompare(vb) : (va - vb);
+    return app.sortDir === "asc" ? cmpv : -cmpv;
+  });
+
+  $("state-tbody").innerHTML = rows.map(r => {
+    const dCell = cmp ? `<td style="font-weight:700;color:${r.delta_gross_cr <= 0 ? "var(--green)" : "var(--crimson)"};">${r.delta_gross_cr >= 0 ? "+" : "−"}${Math.abs(Math.round(r.delta_gross_cr)).toLocaleString("en-IN")}</td>` : "";
+    return `<tr data-code="${r.code}" class="${app.stateFilter === r.code ? "selected" : ""}">
+      <td class="left"><b>${r.code}</b></td>
+      <td class="left">${escHtml(r.name)}${r.type === "ut" ? `<span class="ut-badge">UT</span>` : ""}</td>
+      <td>${fmtCount(r.adult_scope)}</td>
+      <td>${fmtCount(r.eligible)}</td>
+      <td><b>${fmtCount(r.beneficiaries)}</b></td>
+      <td style="color:${r.exclusion_rate_pct >= 14 ? "var(--crimson)" : "inherit"};">${fmtCount(r.excluded)}</td>
+      <td><span class="bar-inline"><span style="width:${Math.min(100, r.coverage_pct * 2).toFixed(0)}%"></span></span>${r.coverage_pct.toFixed(1)}%</td>
+      <td><b>${Math.round(r.gross_cr).toLocaleString("en-IN")}</b></td>
+      <td>${r.eff_leakage_pct.toFixed(1)}%</td>
+      ${dCell}
+    </tr>`;
+  }).join("");
+
+  $("state-tbody").querySelectorAll("tr").forEach(tr => {
+    tr.addEventListener("click", () => {
+      const code = tr.dataset.code;
+      app.stateFilter = app.stateFilter === code ? "ALL" : code;
+      syncControlsFromState(); update();
+    });
+  });
+}
+
+/* =====================================================================
+   ONE-PAGE PRINTABLE POLICY BRIEF & EXPORTS
+   ===================================================================== */
+function buildBriefInnerHtml() {
+  const res = app.lastSingle;
+  const cmp = app.lastCompare;
+  const s = res.scheme, t = res.totals;
+  const today = new Date().toISOString().slice(0, 10);
+  const topStates = [...res.states].sort((a, b) => b.gross_cr - a.gross_cr).slice(0, 8);
+  const maxGross = Math.max(...topStates.map(r => r.gross_cr), 1);
+
+  const stateBars = topStates.map((st, idx) => {
+    const y = idx * 19;
+    const w = Math.max(2, (st.gross_cr / maxGross) * 180);
+    return `<text x="0" y="${y + 12}" font-size="9.2" fill="#1e293b">${st.code} · ${escHtml(st.name.slice(0,14))}</text>` +
+           `<rect x="106" y="${y + 2}" width="${w.toFixed(1)}" height="11" rx="2" fill="#0f766e"/>` +
+           `<text x="${(110 + w).toFixed(1)}" y="${y + 12}" font-size="8.8" fill="#334155">${fmtCrShort(st.gross_cr)}</text>`;
+  }).join("");
+
+  const qMax = Math.max(40, ...res.quintiles.map(q => q.share_of_direct_pct));
+  const qBars = res.quintiles.map((q, qi) => {
+    const x = qi * 52 + 12;
+    const h = Math.max(2, (q.share_of_direct_pct / qMax) * 86);
+    const y = 98 - h;
+    const fill = qi < 2 ? "#0f766e" : (qi < 4 ? "#64748b" : "#b45309");
+    return `<rect x="${x}" y="${y.toFixed(1)}" width="32" height="${h.toFixed(1)}" rx="2" fill="${fill}"/>` +
+           `<text x="${x + 16}" y="${(y - 3).toFixed(1)}" text-anchor="middle" font-size="8.5" fill="#0f172a">${q.share_of_direct_pct.toFixed(1)}%</text>` +
+           `<text x="${x + 16}" y="112" text-anchor="middle" font-size="8.5" fill="#475569">Q${qi + 1}</text>`;
+  }).join("");
+
+  const cmpBlock = cmp ? `
+    <div class="bs-card">
+      <h3>Scheme A vs Scheme B Head-to-Head (Same Seed Cohort)</h3>
+      <table>
+        <thead><tr><th>Metric</th><th>A: ${escHtml(s.name)}</th><th>B: ${escHtml(cmp.b.scheme.name)}</th><th>Δ (B − A)</th></tr></thead>
+        <tbody>
+          <tr><td>Beneficiaries</td><td>${fmtCount(t.beneficiaries)}</td><td>${fmtCount(cmp.b.totals.beneficiaries)}</td><td>${fmtCount(cmp.deltas.beneficiaries, true)}</td></tr>
+          <tr><td>Excluded Eligible</td><td>${fmtCount(t.excluded)}</td><td>${fmtCount(cmp.b.totals.excluded)}</td><td>${fmtCount(cmp.deltas.excluded, true)}</td></tr>
+          <tr><td>Annual Gross Cost</td><td>${fmtCr(t.gross_cr)}</td><td>${fmtCr(cmp.b.totals.gross_cr)}</td><td>${fmtCr(cmp.deltas.gross_cr, true)}</td></tr>
+          <tr><td>Est. Leakage</td><td>${fmtCr(t.leakage_cr)}</td><td>${fmtCr(cmp.b.totals.leakage_cr)}</td><td>${fmtCr(cmp.deltas.leakage_cr, true)}</td></tr>
+          <tr><td>Bottom-40% Share</td><td>${t.bottom40_share_pct.toFixed(1)}%</td><td>${cmp.b.totals.bottom40_share_pct.toFixed(1)}%</td><td>${cmp.deltas.bottom40_share_pp >= 0 ? "+" : ""}${cmp.deltas.bottom40_share_pp.toFixed(1)} pp</td></tr>
+        </tbody>
+      </table>
+      <div style="font-size:8.6px;color:#475569;margin-top:3px;">Overlap: Both A&amp;B = <b>${fmtCount(cmp.overlap.both)}</b> · A only = <b>${fmtCount(cmp.overlap.a_only)}</b> · B only = <b>${fmtCount(cmp.overlap.b_only)}</b> · Neither = <b>${fmtCount(cmp.overlap.neither)}</b>.</div>
+    </div>` : "";
+
+  const rowsHtml = topStates.slice(0, 6).map(r =>
+    `<tr><td>${r.code}</td><td>${escHtml(r.name)}</td><td>${fmtCount(r.beneficiaries)}</td><td>${fmtCount(r.excluded)}</td><td>${r.coverage_pct.toFixed(1)}%</td><td>${fmtCr(r.gross_cr)}</td><td>${r.eff_leakage_pct.toFixed(1)}%</td></tr>`
+  ).join("");
+  const diagHtml = res.diagnostics.map(d => `<li><b>${escHtml(d.title)}:</b> ${escHtml(d.text)}</li>`).join("");
+
+  return `
+    <header>
+      <div>
+        <h2 class="bs-title">Uraikal <span class="bs-tamil">உரைகல்</span> — Pre-Launch Policy Brief</h2>
+        <div class="bs-tag">${escHtml(TAGLINE)} · Scheme: <b>${escHtml(s.name)}</b></div>
+      </div>
+      <div class="bs-meta">Date: ${today}<br>Scope: ${escHtml(res.state_filter)} · Seed: #${res.seed}<br>Sample: n=${res.sample_n.toLocaleString("en-IN")} synthetic adults</div>
+    </header>
+    <div class="bs-banner">⚠ ILLUSTRATIVE SIMULATION — Synthetic microdata only (zero PII). Not official Census, MoSPI, PLFS, SECC, or Government of India statistics.</div>
+    <div class="bs-card">
+      <h3>Scheme Design Parameters</h3>
+      <table><thead><tr><th>Target Group</th><th>Residence</th><th>Age Band</th><th>Benefit / Mo</th><th>Income Cap</th><th>Leakage</th><th>Admin</th><th>Barrier</th></tr></thead>
+      <tbody><tr>
+        <td>${escHtml(GROUPS[s.group])}</td><td>${escHtml(s.residence)}</td><td>${s.min_age}–${s.max_age}</td>
+        <td>${fmtINR(s.amount)}</td><td>${s.income_cap <= 0 ? "Universal" : fmtINR(s.income_cap)+"/mo"}</td>
+        <td>${s.leakage.toFixed(1)}%</td><td>${s.admin.toFixed(1)}%</td><td>${s.barrier.toFixed(1)}×</td>
+      </tr></tbody></table>
+    </div>
+    <div class="bs-kpis">
+      <div class="bs-kpi"><div class="lbl">Beneficiaries</div><div class="val">${fmtCount(t.beneficiaries)}</div><div class="sub">${t.coverage_pct.toFixed(1)}% of scope</div></div>
+      <div class="bs-kpi warn"><div class="lbl">Excluded Eligible</div><div class="val">${fmtCount(t.excluded)}</div><div class="sub">${t.exclusion_rate_pct.toFixed(1)}% Type I error</div></div>
+      <div class="bs-kpi gold"><div class="lbl">Annual Gross Cost</div><div class="val">${fmtCrShort(t.gross_cr)}</div><div class="sub">${fmtCr(t.monthly_gross_cr)}/mo</div></div>
+      <div class="bs-kpi warn"><div class="lbl">Leakage + Admin</div><div class="val">${fmtCrShort(t.leakage_cr + t.admin_cr)}</div><div class="sub">${t.delivery_efficiency_pct.toFixed(1)}% efficiency</div></div>
+      <div class="bs-kpi"><div class="lbl">Bottom-40% Share</div><div class="val">${t.bottom40_share_pct.toFixed(1)}%</div><div class="sub">Q5 share: ${t.top20_share_pct.toFixed(1)}%</div></div>
+    </div>
+    ${cmpBlock}
+    <div class="bs-grid2">
+      <div class="bs-card">
+        <h3>Top States/UTs by Annual Gross Cost</h3>
+        <svg width="100%" viewBox="0 0 365 ${topStates.length * 19 + 4}">${stateBars}</svg>
+      </div>
+      <div class="bs-card">
+        <h3>Income Quintile Share (Q1 = Poorest)</h3>
+        <svg width="100%" viewBox="0 0 272 120">${qBars}</svg>
+      </div>
+    </div>
+    <div class="bs-card">
+      <h3>State/UT Snapshot (Illustrative Weighted Estimates)</h3>
+      <table><thead><tr><th>Code</th><th>State/UT</th><th>Beneficiaries</th><th>Excluded</th><th>Coverage</th><th>Gross Cost</th><th>Eff. Leak</th></tr></thead>
+      <tbody>${rowsHtml}</tbody></table>
+    </div>
+    <div class="bs-card">
+      <h3>Automated Pre-Launch Diagnostics</h3>
+      <ul>${diagHtml}</ul>
+    </div>
+    <footer>
+      <div><b>Methodology:</b> Stratified synthetic adults (18–85) across 36 states &amp; UTs using deterministic Mulberry32 PRNG (exact parity with <code>uraikal.py</code>). Direct = Ben × Amt × 12; Leak = Direct × min(60%, base × state risk); Admin = (Direct + Leak) × admin%.</div>
+      <div><b>Prior Art:</b> BharatSim (Ashoka University + Thoughtworks) for synthetic populations in India.<br><b>Engine:</b> Uraikal v${ENGINE_VERSION} · Offline zero-dependency.</div>
+    </footer>
+  `;
+}
+
+function openBriefModal() {
+  $("modal-brief-container").innerHTML = buildBriefInnerHtml();
+  $("brief-modal").classList.add("open");
+}
+function populatePrintRoot() {
+  $("print-root").innerHTML = `<div class="brief-sheet">${buildBriefInnerHtml()}</div>`;
+}
+function triggerDownload(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename; document.body.appendChild(a); a.click();
+  setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 100);
+}
+function downloadBriefHtml() {
+  const inner = buildBriefInnerHtml();
+  const doc = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Uraikal Policy Brief — ${escHtml(app.schemeA.name)}</title><style>
+  @page{size:A4 portrait;margin:9mm;}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;margin:0;padding:12px;color:#0f172a;background:#fff;font-size:10.8px;line-height:1.38;}
+  .brief-sheet{max-width:790px;margin:0 auto;}header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #b45309;padding-bottom:7px;margin-bottom:8px;}
+  .bs-title{font-size:19px;margin:0;color:#0f1b2d;}.bs-tamil{color:#b45309;font-size:15px;}.bs-tag{font-size:10.5px;color:#475569;}.bs-meta{text-align:right;font-size:9px;color:#475569;}
+  .bs-banner{background:#fef3c7;border:1px solid #d97706;color:#78350f;padding:4px 8px;border-radius:4px;font-size:9.2px;font-weight:700;margin-bottom:8px;}
+  .bs-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px;}.bs-kpi{border:1px solid #cbd5e1;border-top:3px solid #0f766e;border-radius:4px;padding:5px 7px;}
+  .bs-kpi.warn{border-top-color:#b91c1c;}.bs-kpi.gold{border-top-color:#b45309;}.lbl{font-size:8px;text-transform:uppercase;color:#475569;font-weight:700;}.val{font-size:14px;font-weight:800;}.sub{font-size:8px;color:#64748b;}
+  .bs-card{border:1px solid #e2e8f0;border-radius:4px;padding:6px 8px;margin-bottom:7px;}h3{font-size:9.5px;text-transform:uppercase;margin:0 0 4px;border-bottom:1px solid #e2e8f0;padding-bottom:2px;}
+  table{width:100%;border-collapse:collapse;font-size:9.2px;}th,td{padding:2.5px 4px;border-bottom:1px solid #e2e8f0;text-align:left;}th{background:#f8fafc;}
+  .bs-grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:7px;margin-bottom:7px;}ul{margin:3px 0 0 14px;padding:0;font-size:9.5px;}
+  footer{border-top:1px solid #cbd5e1;padding-top:4px;font-size:8px;color:#475569;display:flex;justify-content:space-between;gap:10px;}
+  .noprint{text-align:right;margin-bottom:8px;}@media print{.noprint{display:none;}body{padding:0;}}
+  </style></head><body><div class="noprint"><button onclick="window.print()">Print / Save as PDF</button></div><div class="brief-sheet">${inner}</div></body></html>`;
+  triggerDownload(`uraikal-brief-seed${app.seed}.html`, doc, "text/html;charset=utf-8");
+}
+function exportCsvFile() {
+  const fields = ["code","name","type","region","sample_n","illustrative_pop_m","adult_scope","eligible","beneficiaries","excluded","coverage_pct","exclusion_rate_pct","direct_cr","leakage_cr","admin_cr","gross_cr","eff_leakage_pct","leakage_share_of_gross_pct"];
+  const lines = [fields.join(",")];
+  app.lastSingle.states.forEach(r => {
+    lines.push(fields.map(k => {
+      const v = r[k];
+      if (typeof v === "string") return `"${v.replace(/"/g,'""')}"`;
+      return typeof v === "number" ? (Number.isInteger(v) ? v : v.toFixed(4)) : v;
+    }).join(","));
+  });
+  triggerDownload(`uraikal-states-seed${app.seed}.csv`, lines.join("\n"), "text/csv;charset=utf-8");
+}
+function exportJsonFile() {
+  const payload = {
+    project: PROJECT_NAME, engine_version: ENGINE_VERSION, disclaimer: DISCLAIMER_FULL,
+    mode: app.mode,
+    population_meta: {
+      seed: app.pop.seed, n_agents: app.pop.nAgents,
+      illustrative_total_pop_m: Number(app.pop.totalPopM.toFixed(2)),
+      illustrative_adult_pop_m: Number(app.pop.totalAdultM.toFixed(2)),
+      quintile_cutoffs_inr: app.pop.quintileCutoffs
+    },
+    result: app.lastCompare ? app.lastCompare : app.lastSingle
+  };
+  triggerDownload(`uraikal-simulation-seed${app.seed}.json`, JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
+}
+
+// Expose minimal read-only handle for automated parity verification
+window.__URAIKAL__ = { STATES, PRESETS, generatePopulation, evaluateScheme, compareSchemes, app };
+
+// Boot!
+initControls();
+update();
+</script>
+</body>
+</html>
