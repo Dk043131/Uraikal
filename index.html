@@ -402,6 +402,20 @@
   .diag-item.info { border-left-color: var(--indigo); background: #f5f7ff; }
   .diag-item b { display: block; font-size: 11.5px; margin-bottom: 2px; color: var(--ink); }
 
+  /* Excluded-by-cause breakdown */
+  .cause-dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; flex: 0 0 auto; vertical-align: middle; margin-right: 5px; }
+  .cause-label-wrap { display: inline-flex; align-items: center; gap: 2px; }
+  .excl-split-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 16px; align-items: center; }
+  .excl-table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .excl-table th, .excl-table td { padding: 6px 8px; border-bottom: 1px solid #eceae3; text-align: right; white-space: nowrap; }
+  .excl-table th { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: #f8f6f0; }
+  .excl-table th.left, .excl-table td.left { text-align: left; }
+  .excl-table tr.tot-row td { font-weight: 800; background: #faf9f5; border-top: 1.5px solid var(--border-strong); border-bottom: 0; color: var(--ink); }
+  .excl-footnote { font-size: 10.8px; color: var(--muted); margin-top: 8px; border-top: 1px solid var(--border); padding-top: 6px; }
+  @media (max-width: 960px) { .excl-split-grid { grid-template-columns: 1fr; } }
+  .brief-sheet .bs-cause-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 9px; align-items: center; }
+  .brief-sheet tr.tot td { font-weight: 700; background: #f8fafc; border-bottom: 0; }
+
   /* Table */
   .table-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .table-controls input { width: 190px; padding: 5px 8px; font-size: 12px; }
@@ -681,14 +695,55 @@
       <div class="range-ends"><span>0%</span><span>7.5%</span><span>15%</span></div>
     </div>
 
+    <div class="section-div" style="display:flex;justify-content:space-between;align-items:center;">
+      <span>Exclusion by Cause (Type I)</span>
+      <span id="val-excl-sum" class="hint num" style="text-transform:none;letter-spacing:0;margin:0;">Base: 14.6%</span>
+    </div>
+
     <div class="field">
       <div class="field-label">
-        <span>e-KYC / Access Barrier</span>
+        <span class="cause-label-wrap"><span class="cause-dot" style="background:#b91c1c;"></span>Missing document</span>
+        <span id="val-excl-doc" class="field-val">5.0%</span>
+      </div>
+      <input id="ctrl-excl-doc" aria-label="Missing document exclusion rate percentage" type="range" min="0" max="25" step="0.1">
+      <div class="range-ends"><span>0%</span><span>12.5%</span><span>25%</span></div>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span class="cause-label-wrap"><span class="cause-dot" style="background:#d97706;"></span>Failed authentication</span>
+        <span id="val-excl-auth" class="field-val">3.5%</span>
+      </div>
+      <input id="ctrl-excl-auth" aria-label="Failed authentication exclusion rate percentage" type="range" min="0" max="25" step="0.1">
+      <div class="range-ends"><span>0%</span><span>12.5%</span><span>25%</span></div>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span class="cause-label-wrap"><span class="cause-dot" style="background:#4338ca;"></span>Dormant / unbanked account</span>
+        <span id="val-excl-bank" class="field-val">3.5%</span>
+      </div>
+      <input id="ctrl-excl-bank" aria-label="Dormant or unbanked account exclusion rate percentage" type="range" min="0" max="25" step="0.1">
+      <div class="range-ends"><span>0%</span><span>12.5%</span><span>25%</span></div>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span class="cause-label-wrap"><span class="cause-dot" style="background:#0f766e;"></span>Distance / awareness</span>
+        <span id="val-excl-dist" class="field-val">2.6%</span>
+      </div>
+      <input id="ctrl-excl-dist" aria-label="Distance or awareness exclusion rate percentage" type="range" min="0" max="25" step="0.1">
+      <div class="range-ends"><span>0%</span><span>12.5%</span><span>25%</span></div>
+    </div>
+
+    <div class="field">
+      <div class="field-label">
+        <span>Overall Barrier Multiplier</span>
         <span id="val-barrier" class="field-val">1.0×</span>
       </div>
       <input id="ctrl-barrier" aria-label="Access and e-KYC barrier multiplier" type="range" min="0" max="2" step="0.1">
       <div class="range-ends"><span>0.0× Ideal</span><span>1.0× Base</span><span>2.0× High</span></div>
-      <div class="hint">Models Type I exclusion from documentation, connectivity, or Aadhaar-bank seeding gaps.</div>
+      <div class="hint">Scales all 4 causes together; mutually exclusive lanes (zero double-counting). Each slider moves only its own cause.</div>
     </div>
 
     <div class="section-div">Simulation &amp; Scope</div>
@@ -720,6 +775,9 @@
 
     <!-- Compare Head-to-Head Banner -->
     <div id="compare-card" class="card compare-card" style="display:none;"></div>
+
+    <!-- Excluded Eligible by Cause Breakdown -->
+    <div id="excl-cause-card" class="card"></div>
 
     <!-- Visuals Row -->
     <div class="visual-grid">
@@ -813,7 +871,7 @@
             <li><strong>Leakage:</strong> <code>direct × min(0.60, base_leakage × state_risk)</code></li>
             <li><strong>Admin Overhead:</strong> <code>(direct + leakage) × admin_pct</code></li>
             <li><strong>Gross Cost:</strong> <code>direct + leakage + admin</code></li>
-            <li><strong>Type I Exclusion:</strong> fixed latent readiness score <code>barrier_u &lt; p_excl</code> (ensures monotonic, noise-free A vs B comparison).</li>
+            <li><strong>Type I Exclusion (by cause):</strong> 4 mutually exclusive lanes from latent <code>barrier_u</code> (missing doc, failed auth, dormant/unbanked, distance/awareness). In lane <em>c</em>, excluded if <code>lane_u &lt; 4 × min(0.25, rate_c × risk_scale)</code> where <code>risk_scale = (digitalIdGap × rural × income / 0.15) × barrier</code>. Each lever moves only its own cause; counts sum exactly to total excluded.</li>
           </ul>
         </div>
         <div>
@@ -928,13 +986,23 @@ const GROUPS = {
 };
 
 const PRESETS = {
-  women_farmers_dbt: { name:"Women Farmers DBT", group:"women_farmers", amount:2000, income_cap:25000, residence:"rural", min_age:18, max_age:85, leakage:10.0, admin:3.0, barrier:1.0 },
-  universal_farmers: { name:"Universal Farmers Support", group:"farmers", amount:500, income_cap:0, residence:"all", min_age:18, max_age:85, leakage:12.0, admin:3.5, barrier:1.0 },
-  old_age_pension:   { name:"Old-Age Social Pension", group:"elderly", amount:1500, income_cap:15000, residence:"all", min_age:60, max_age:85, leakage:9.0, admin:2.5, barrier:1.0 },
-  youth_stipend:     { name:"Youth Student Stipend", group:"students", amount:1000, income_cap:30000, residence:"all", min_age:18, max_age:25, leakage:8.0, admin:4.0, barrier:1.0 },
-  women_basic:       { name:"Women Basic Transfer", group:"women", amount:1500, income_cap:20000, residence:"all", min_age:18, max_age:85, leakage:10.0, admin:3.0, barrier:1.0 },
-  targeted_ubi:      { name:"Targeted Adult Floor", group:"all_adults", amount:1000, income_cap:12000, residence:"all", min_age:18, max_age:85, leakage:11.0, admin:3.5, barrier:1.0 }
+  women_farmers_dbt: { name:"Women Farmers DBT", group:"women_farmers", amount:2000, income_cap:25000, residence:"rural", min_age:18, max_age:85, leakage:10.0, admin:3.0, barrier:1.0, excl_doc:5.0, excl_auth:3.5, excl_bank:3.5, excl_dist:2.6 },
+  universal_farmers: { name:"Universal Farmers Support", group:"farmers", amount:500, income_cap:0, residence:"all", min_age:18, max_age:85, leakage:12.0, admin:3.5, barrier:1.0, excl_doc:5.0, excl_auth:3.5, excl_bank:3.5, excl_dist:2.6 },
+  old_age_pension:   { name:"Old-Age Social Pension", group:"elderly", amount:1500, income_cap:15000, residence:"all", min_age:60, max_age:85, leakage:9.0, admin:2.5, barrier:1.0, excl_doc:5.0, excl_auth:3.5, excl_bank:3.5, excl_dist:2.6 },
+  youth_stipend:     { name:"Youth Student Stipend", group:"students", amount:1000, income_cap:30000, residence:"all", min_age:18, max_age:25, leakage:8.0, admin:4.0, barrier:1.0, excl_doc:5.0, excl_auth:3.5, excl_bank:3.5, excl_dist:2.6 },
+  women_basic:       { name:"Women Basic Transfer", group:"women", amount:1500, income_cap:20000, residence:"all", min_age:18, max_age:85, leakage:10.0, admin:3.0, barrier:1.0, excl_doc:5.0, excl_auth:3.5, excl_bank:3.5, excl_dist:2.6 },
+  targeted_ubi:      { name:"Targeted Adult Floor", group:"all_adults", amount:1000, income_cap:12000, residence:"all", min_age:18, max_age:85, leakage:11.0, admin:3.5, barrier:1.0, excl_doc:5.0, excl_auth:3.5, excl_bank:3.5, excl_dist:2.6 }
 };
+
+// Exact parity with uraikal.py EXCLUSION_CAUSES (4 mutually exclusive fixed lanes)
+const EXCLUSION_RISK_REF = 0.15;
+const EXCLUSION_MAX_CAUSE_PCT = 25.0;
+const EXCLUSION_CAUSES = [
+  { key:"doc", field:"excl_doc", label:"Missing document", short:"Missing doc", default:5.0, color:"#b91c1c" },
+  { key:"auth", field:"excl_auth", label:"Failed authentication", short:"Failed auth", default:3.5, color:"#d97706" },
+  { key:"bank", field:"excl_bank", label:"Dormant / unbanked account", short:"Dormant / unbanked", default:3.5, color:"#4338ca" },
+  { key:"dist", field:"excl_dist", label:"Distance / awareness", short:"Distance / aware.", default:2.6, color:"#0f766e" }
+];
 
 function clamp(v, lo, hi) { v = Number(v); if (!Number.isFinite(v)) return lo; return v < lo ? lo : (v > hi ? hi : v); }
 
@@ -958,7 +1026,11 @@ function normalizeScheme(raw) {
     max_age: maxAge,
     leakage: clamp(raw.leakage ?? 10.0, 0, 50),
     admin: clamp(raw.admin ?? 3.0, 0, 25),
-    barrier: clamp(raw.barrier ?? 1.0, 0, 2.5)
+    barrier: clamp(raw.barrier ?? 1.0, 0, 2.5),
+    excl_doc: clamp(raw.excl_doc ?? 5.0, 0, EXCLUSION_MAX_CAUSE_PCT),
+    excl_auth: clamp(raw.excl_auth ?? 3.5, 0, EXCLUSION_MAX_CAUSE_PCT),
+    excl_bank: clamp(raw.excl_bank ?? 3.5, 0, EXCLUSION_MAX_CAUSE_PCT),
+    excl_dist: clamp(raw.excl_dist ?? 2.6, 0, EXCLUSION_MAX_CAUSE_PCT)
   };
 }
 
@@ -1135,6 +1207,12 @@ function evaluateScheme(pop, schemeRaw, stateFilter, includeFlags = false) {
   const leakBase = scheme.leakage / 100.0;
   const adminRate = scheme.admin / 100.0;
   const barrierMult = scheme.barrier;
+  const causeRates = [
+    scheme.excl_doc / 100.0,
+    scheme.excl_auth / 100.0,
+    scheme.excl_bank / 100.0,
+    scheme.excl_dist / 100.0
+  ];
 
   const nS = STATES.length;
   const stSample = new Int32Array(nS);
@@ -1142,6 +1220,10 @@ function evaluateScheme(pop, schemeRaw, stateFilter, includeFlags = false) {
   const stElig = new Float64Array(nS);
   const stBen = new Float64Array(nS);
   const stExcl = new Float64Array(nS);
+  const stExclDoc = new Float64Array(nS);
+  const stExclAuth = new Float64Array(nS);
+  const stExclBank = new Float64Array(nS);
+  const stExclDist = new Float64Array(nS);
   const stDirect = new Float64Array(nS);
   const stLeak = new Float64Array(nS);
   const stAdmin = new Float64Array(nS);
@@ -1149,6 +1231,8 @@ function evaluateScheme(pop, schemeRaw, stateFilter, includeFlags = false) {
   const qElig = new Float64Array(5);
   const qBen = new Float64Array(5);
   const qDirect = new Float64Array(5);
+  const totalExclC = [0, 0, 0, 0];
+  const stExclCols = [stExclDoc, stExclAuth, stExclBank, stExclDist];
 
   const stateEffLeak = STATES.map(s => clamp(leakBase * s.leakageRisk, 0.0, 0.60));
   const benFlags = includeFlags ? new Uint8Array(pop.nAgents) : null;
@@ -1182,13 +1266,19 @@ function evaluateScheme(pop, schemeRaw, stateFilter, includeFlags = false) {
     qElig[qi] += w;
     totalElig += w;
 
-    const exclProb = clamp(
-      STATES[si].digitalIdGap * (isRural ? 1.25 : 0.72) * (qi <= 1 ? 1.20 : 0.85) * barrierMult,
-      0.0, 0.65
-    );
-    if (barrierU[i] < exclProb) {
+    const riskScale = (
+      STATES[si].digitalIdGap * (isRural ? 1.25 : 0.72) * (qi <= 1 ? 1.20 : 0.85) / EXCLUSION_RISK_REF
+    ) * barrierMult;
+    const bu = barrierU[i];
+    let lane = Math.floor(bu * 4.0);
+    if (lane > 3) lane = 3;
+    const laneU = bu * 4.0 - lane;
+    const pCause = clamp(causeRates[lane] * riskScale, 0.0, 0.25);
+    if (laneU < 4.0 * pCause) {
       stExcl[si] += w;
+      stExclCols[lane][si] += w;
       totalExcl += w;
+      totalExclC[lane] += w;
     } else {
       stBen[si] += w;
       qBen[qi] += w;
@@ -1215,13 +1305,25 @@ function evaluateScheme(pop, schemeRaw, stateFilter, includeFlags = false) {
     if (filterIdx !== -1 && si !== filterIdx) continue;
     const s = STATES[si];
     const grossS = stDirect[si] + stLeak[si] + stAdmin[si];
+    const exclS = stExcl[si];
+    const eligS = stElig[si];
+    const eDoc = stExclDoc[si], eAuth = stExclAuth[si], eBank = stExclBank[si], eDist = stExclDist[si];
     perState.push({
       code: s.code, name: s.name, type: s.type, region: s.region,
       sample_n: stSample[si], illustrative_pop_m: s.popM,
-      adult_scope: stScope[si], eligible: stElig[si],
-      beneficiaries: stBen[si], excluded: stExcl[si],
+      adult_scope: stScope[si], eligible: eligS,
+      beneficiaries: stBen[si], excluded: exclS,
+      excl_doc: eDoc, excl_auth: eAuth, excl_bank: eBank, excl_dist: eDist,
+      excl_doc_pct_excl: exclS > 0 ? (eDoc / exclS) * 100.0 : 0.0,
+      excl_auth_pct_excl: exclS > 0 ? (eAuth / exclS) * 100.0 : 0.0,
+      excl_bank_pct_excl: exclS > 0 ? (eBank / exclS) * 100.0 : 0.0,
+      excl_dist_pct_excl: exclS > 0 ? (eDist / exclS) * 100.0 : 0.0,
+      excl_doc_pct_elig: eligS > 0 ? (eDoc / eligS) * 100.0 : 0.0,
+      excl_auth_pct_elig: eligS > 0 ? (eAuth / eligS) * 100.0 : 0.0,
+      excl_bank_pct_elig: eligS > 0 ? (eBank / eligS) * 100.0 : 0.0,
+      excl_dist_pct_elig: eligS > 0 ? (eDist / eligS) * 100.0 : 0.0,
       coverage_pct: stScope[si] > 0 ? (stBen[si] / stScope[si]) * 100.0 : 0.0,
-      exclusion_rate_pct: stElig[si] > 0 ? (stExcl[si] / stElig[si]) * 100.0 : 0.0,
+      exclusion_rate_pct: eligS > 0 ? (exclS / eligS) * 100.0 : 0.0,
       direct_cr: stDirect[si] / CR, leakage_cr: stLeak[si] / CR,
       admin_cr: stAdmin[si] / CR, gross_cr: grossS / CR,
       eff_leakage_pct: stateEffLeak[si] * 100.0,
@@ -1236,13 +1338,31 @@ function evaluateScheme(pop, schemeRaw, stateFilter, includeFlags = false) {
   const exclRate = totalElig > 0 ? (totalExcl / totalElig) * 100.0 : 0.0;
   const covPct = totalScope > 0 ? (totalBen / totalScope) * 100.0 : 0.0;
 
+  const exclusionCauses = EXCLUSION_CAUSES.map((c, ci) => ({
+    key: c.key,
+    field: c.field,
+    label: c.label,
+    short: c.short,
+    color: c.color,
+    rate_pct: scheme[c.field],
+    count: totalExclC[ci],
+    share_of_excluded_pct: totalExcl > 0 ? (totalExclC[ci] / totalExcl) * 100.0 : 0.0,
+    share_of_eligible_pct: totalElig > 0 ? (totalExclC[ci] / totalElig) * 100.0 : 0.0
+  }));
+  const topCause = totalExcl > 0
+    ? exclusionCauses.reduce((best, r) => r.count > best.count ? r : best, exclusionCauses[0])
+    : null;
+  const topCauseNote = topCause
+    ? `, led by ${topCause.label} (${fmtCount(topCause.count)}, ${topCause.share_of_excluded_pct.toFixed(1)}% of excluded)`
+    : "";
+
   const diagnostics = [];
   if (exclRate >= 12.0) {
     diagnostics.push({ level:"warn", title:"High exclusion risk (Type I error)",
-      text:`Access/e-KYC barriers exclude ${exclRate.toFixed(1)}% of eligible adults (${fmtCount(totalExcl)}). Lowering friction widens reach without changing eligibility.` });
+      text:`Access/e-KYC barriers exclude ${exclRate.toFixed(1)}% of eligible adults (${fmtCount(totalExcl)})${topCauseNote}. Halving friction widens reach without changing eligibility.` });
   } else if (totalElig > 0) {
     diagnostics.push({ level:"ok", title:"Moderate exclusion friction",
-      text:`Estimated exclusion error is ${exclRate.toFixed(1)}% of eligible adults (${fmtCount(totalExcl)}). Assisted enrolment can capture remaining households.` });
+      text:`Estimated exclusion error is ${exclRate.toFixed(1)}% of eligible adults (${fmtCount(totalExcl)})${topCauseNote}. Assisted enrolment can capture remaining households.` });
   }
   if (totalGross > 0 && leakOnDirect >= 9.0) {
     const extraBen = scheme.amount > 0 ? (totalLeak * 0.5) / (scheme.amount * 12.0) : 0;
@@ -1278,6 +1398,7 @@ function evaluateScheme(pop, schemeRaw, stateFilter, includeFlags = false) {
     sample_n: scopeSample,
     totals: {
       adult_scope: totalScope, eligible: totalElig, beneficiaries: totalBen, excluded: totalExcl,
+      excl_doc: totalExclC[0], excl_auth: totalExclC[1], excl_bank: totalExclC[2], excl_dist: totalExclC[3],
       coverage_pct: covPct, exclusion_rate_pct: exclRate,
       direct_cr: totalDirect / CR, leakage_cr: totalLeak / CR, admin_cr: totalAdmin / CR,
       gross_cr: totalGross / CR, monthly_gross_cr: (totalGross / 12.0) / CR,
@@ -1289,6 +1410,7 @@ function evaluateScheme(pop, schemeRaw, stateFilter, includeFlags = false) {
       bottom40_share_pct: b40Share,
       top20_share_pct: top20Share
     },
+    exclusion_causes: exclusionCauses,
     quintiles: ["Q1 Poorest","Q2 Lower","Q3 Middle","Q4 Upper","Q5 Richest"].map((label, qi) => ({
       label, eligible: qElig[qi], beneficiaries: qBen[qi],
       direct_cr: qDirect[qi] / CR,
@@ -1331,6 +1453,10 @@ function compareSchemes(pop, schemeA, schemeB, stateFilter) {
     deltas: {
       beneficiaries: tb.beneficiaries - ta.beneficiaries,
       excluded: tb.excluded - ta.excluded,
+      excl_doc: tb.excl_doc - ta.excl_doc,
+      excl_auth: tb.excl_auth - ta.excl_auth,
+      excl_bank: tb.excl_bank - ta.excl_bank,
+      excl_dist: tb.excl_dist - ta.excl_dist,
       gross_cr: tb.gross_cr - ta.gross_cr,
       direct_cr: tb.direct_cr - ta.direct_cr,
       leakage_cr: tb.leakage_cr - ta.leakage_cr,
@@ -1481,7 +1607,11 @@ function detectPreset(s) {
     if (s.group === p.group && s.amount === p.amount && s.income_cap === p.income_cap &&
         s.residence === p.residence && s.min_age === p.min_age && s.max_age === p.max_age &&
         Math.abs(s.leakage - p.leakage) < 1e-6 && Math.abs(s.admin - p.admin) < 1e-6 &&
-        Math.abs(s.barrier - p.barrier) < 1e-6) return k;
+        Math.abs(s.barrier - p.barrier) < 1e-6 &&
+        Math.abs((s.excl_doc ?? 5.0) - p.excl_doc) < 1e-6 &&
+        Math.abs((s.excl_auth ?? 3.5) - p.excl_auth) < 1e-6 &&
+        Math.abs((s.excl_bank ?? 3.5) - p.excl_bank) < 1e-6 &&
+        Math.abs((s.excl_dist ?? 2.6) - p.excl_dist) < 1e-6) return k;
   }
   return "custom";
 }
@@ -1526,8 +1656,18 @@ function syncControlsFromState() {
   $("val-admin").textContent = `${s.admin.toFixed(1)}%`;
   $("ctrl-barrier").value = s.barrier;
   $("val-barrier").textContent = `${s.barrier.toFixed(1)}×`;
+  $("ctrl-excl-doc").value = s.excl_doc;
+  $("val-excl-doc").textContent = `${s.excl_doc.toFixed(1)}%`;
+  $("ctrl-excl-auth").value = s.excl_auth;
+  $("val-excl-auth").textContent = `${s.excl_auth.toFixed(1)}%`;
+  $("ctrl-excl-bank").value = s.excl_bank;
+  $("val-excl-bank").textContent = `${s.excl_bank.toFixed(1)}%`;
+  $("ctrl-excl-dist").value = s.excl_dist;
+  $("val-excl-dist").textContent = `${s.excl_dist.toFixed(1)}%`;
+  const exclSum = s.excl_doc + s.excl_auth + s.excl_bank + s.excl_dist;
+  $("val-excl-sum").textContent = `Base: ${exclSum.toFixed(1)}% × ${s.barrier.toFixed(1)}×`;
 
-  ["val-age-band","val-cap","val-amount","val-leakage","val-admin","val-barrier"].forEach(id => {
+  ["val-age-band","val-cap","val-amount","val-leakage","val-admin","val-barrier","val-excl-doc","val-excl-auth","val-excl-bank","val-excl-dist"].forEach(id => {
     $(id).classList.toggle("accent-a", !isB);
     $(id).classList.toggle("accent-b", isB);
   });
@@ -1620,6 +1760,12 @@ function bindEvents() {
     activeScheme().barrier = parseFloat(e.target.value);
     syncControlsFromState(); update();
   });
+  ["doc","auth","bank","dist"].forEach(k => {
+    $(`ctrl-excl-${k}`).addEventListener("input", (e) => {
+      activeScheme()[`excl_${k}`] = parseFloat(e.target.value);
+      syncControlsFromState(); update();
+    });
+  });
   $("ctrl-state").addEventListener("change", (e) => {
     app.stateFilter = e.target.value; update();
   });
@@ -1697,6 +1843,7 @@ function update() {
 
   renderKpis();
   renderCompareCard();
+  renderExclusionCauses();
   renderMap();
   renderChart();
   renderDiagnostics();
@@ -1714,18 +1861,25 @@ function renderKpis() {
   const d = cmp ? cmp.deltas : null;
   const labelPrefix = cmp ? "A: " : "";
 
+  const topCause = t.excluded > 0
+    ? res.exclusion_causes.reduce((best, r) => r.count > best.count ? r : best, res.exclusion_causes[0])
+    : null;
+  const exclSub = topCause
+    ? `${t.exclusion_rate_pct.toFixed(1)}% of eligible · Top: ${topCause.short}`
+    : "0.0% of eligible";
+
   const cards = [
+    {
+      cls: "warn", lbl: `${labelPrefix}Excluded Eligible`,
+      val: fmtCount(t.excluded),
+      sub: exclSub,
+      delta: d ? deltaPill(fmtCount(d.excluded, true), d.excluded <= 0 ? "d-good" : "d-bad") : ""
+    },
     {
       cls: "", lbl: `${labelPrefix}Beneficiaries Reached`,
       val: fmtCount(t.beneficiaries),
       sub: `${t.coverage_pct.toFixed(1)}% of scope · n=${res.sample_n.toLocaleString("en-IN")}`,
       delta: d ? deltaPill(`${fmtCount(d.beneficiaries, true)} (${d.coverage_pp >= 0 ? "+" : ""}${d.coverage_pp.toFixed(1)}pp)`, "d-neu") : ""
-    },
-    {
-      cls: "warn", lbl: `${labelPrefix}Excluded Eligible`,
-      val: fmtCount(t.excluded),
-      sub: `${t.exclusion_rate_pct.toFixed(1)}% Type I error rate`,
-      delta: d ? deltaPill(fmtCount(d.excluded, true), d.excluded <= 0 ? "d-good" : "d-bad") : ""
     },
     {
       cls: "gold", lbl: `${labelPrefix}Annual Gross Cost`,
@@ -1804,6 +1958,124 @@ function renderCompareCard() {
       <span><i class="legend-dot" style="background:#cbd5e1"></i>Neither: <b>${fmtCount(ov.neither)}</b> (${pNone.toFixed(1)}%)</span>
     </div>
     <div class="verdict-line"><strong>Trade-off summary:</strong> Switching from <b>${escHtml(a.scheme.name)}</b> to <b>${escHtml(b.scheme.name)}</b> covers <b>${benDir}</b> adults at <b>${costDir}</b> annual gross cost, and is <b>${b40Dir}</b> (Q1–Q2 share).</div>
+  `;
+}
+
+function renderExclusionCauses() {
+  const card = $("excl-cause-card");
+  const res = app.lastSingle;
+  const cmp = app.lastCompare;
+  const t = res.totals;
+  const causes = res.exclusion_causes;
+  const totalExcl = t.excluded;
+  const baseSum = causes.reduce((acc, c) => acc + c.rate_pct, 0);
+
+  // Stacked composition bar + per-cause horizontal bars (grouped A vs B in Compare mode)
+  let curX = 0;
+  const stackedRects = totalExcl > 0
+    ? causes.map(c => {
+        const w = (c.count / totalExcl) * 410;
+        const rect = w > 0
+          ? `<rect x="${(8 + curX).toFixed(2)}" y="24" width="${w.toFixed(2)}" height="22" fill="${c.color}"/>`
+          : "";
+        curX += w;
+        return rect;
+      }).join("")
+    : `<rect x="8" y="24" width="410" height="22" rx="4" fill="#e2e8f0"/>`;
+
+  const maxCount = Math.max(
+    1,
+    ...causes.map(c => c.count),
+    ...(cmp ? cmp.b.exclusion_causes.map(c => c.count) : [0])
+  );
+  const barSvg = causes.map((c, ci) => {
+    const y = 62 + ci * 30;
+    const wA = (c.count / maxCount) * 200;
+    if (cmp) {
+      const cb = cmp.b.exclusion_causes[ci];
+      const wB = (cb.count / maxCount) * 200;
+      return `
+        <text x="8" y="${y + 13}" font-size="10.2" font-weight="600" fill="#111c2d">${escHtml(c.short)}</text>
+        <rect x="132" y="${y + 1}" width="200" height="9" rx="2" fill="#f1f5f9"/>
+        <rect x="132" y="${y + 1}" width="${wA.toFixed(1)}" height="9" rx="2" fill="${c.color}"/>
+        <rect x="132" y="${y + 12}" width="200" height="9" rx="2" fill="#f1f5f9"/>
+        <rect x="132" y="${y + 12}" width="${wB.toFixed(1)}" height="9" rx="2" fill="#64748b" opacity="0.65"/>
+        <text x="338" y="${y + 9}" font-size="8.8" font-weight="700" fill="#111c2d">A: ${fmtCount(c.count)}</text>
+        <text x="338" y="${y + 20}" font-size="8.6" font-weight="600" fill="#475569">B: ${fmtCount(cb.count)}</text>
+      `;
+    }
+    return `
+      <text x="8" y="${y + 13}" font-size="10.5" font-weight="600" fill="#111c2d">${escHtml(c.short)}</text>
+      <rect x="132" y="${y + 3}" width="200" height="14" rx="3" fill="#f1f5f9"/>
+      <rect x="132" y="${y + 3}" width="${wA.toFixed(1)}" height="14" rx="3" fill="${c.color}"/>
+      <text x="338" y="${y + 14}" font-size="9.5" font-weight="700" fill="#334155">${fmtCount(c.count)} (${c.share_of_excluded_pct.toFixed(1)}%)</text>
+    `;
+  }).join("");
+
+  const svgLegend = cmp
+    ? `<text x="8" y="15" font-size="9.5" font-weight="700" fill="#475569">A share of excluded (${fmtCount(totalExcl)}) · Bars: A (color) vs B (slate)</text>`
+    : `<text x="8" y="15" font-size="9.5" font-weight="700" fill="#475569">Share of excluded eligible (${fmtCount(totalExcl)} · ${t.exclusion_rate_pct.toFixed(2)}% of eligible)</text>`;
+
+  const cmpHdr = cmp ? `<th>Scheme B</th><th>Δ (B−A)</th>` : "";
+  const bodyRows = causes.map((c, ci) => {
+    const cmpCells = cmp
+      ? (() => {
+          const cb = cmp.b.exclusion_causes[ci];
+          const dv = cb.count - c.count;
+          const col = dv <= 0 ? "var(--green)" : "var(--crimson)";
+          return `<td>${fmtCount(cb.count)}</td><td style="font-weight:700;color:${col};">${fmtCount(dv, true)}</td>`;
+        })()
+      : "";
+    return `<tr>
+      <td class="left"><span class="cause-dot" style="background:${c.color};"></span>${escHtml(c.label)}</td>
+      <td><b>${fmtCount(c.count)}</b></td>
+      <td>${c.share_of_excluded_pct.toFixed(1)}%</td>
+      <td>${c.share_of_eligible_pct.toFixed(2)}%</td>
+      <td>${c.rate_pct.toFixed(1)}%</td>
+      ${cmpCells}
+    </tr>`;
+  }).join("");
+
+  const cmpTotalCells = cmp
+    ? (() => {
+        const dv = cmp.deltas.excluded;
+        const col = dv <= 0 ? "var(--green)" : "var(--crimson)";
+        return `<td>${fmtCount(cmp.b.totals.excluded)}</td><td style="color:${col};">${fmtCount(dv, true)}</td>`;
+      })()
+    : "";
+
+  card.innerHTML = `
+    <div class="card-head" style="margin-bottom:8px;">
+      <div>
+        <div class="card-title">Excluded Eligible by Cause (Type I Error)</div>
+        <div class="card-sub">Mutually exclusive attribution — each excluded synthetic adult is counted under exactly one cause</div>
+      </div>
+      <span class="scope-chip num">Total Excluded: <b>${fmtCount(totalExcl)}</b> (${t.exclusion_rate_pct.toFixed(2)}% of eligible)</span>
+    </div>
+    <div class="excl-split-grid">
+      <svg width="100%" viewBox="0 0 426 188" role="img" aria-label="Excluded eligible breakdown chart by cause">
+        ${svgLegend}
+        <g><rect x="8" y="24" width="410" height="22" rx="4" fill="#e2e8f0"/>${stackedRects}</g>
+        ${barSvg}
+      </svg>
+      <div style="overflow-x:auto;">
+        <table class="excl-table">
+          <thead><tr><th class="left">Cause</th><th>Excluded</th><th>% of Excl</th><th>% of Elig</th><th>Base Rate</th>${cmpHdr}</tr></thead>
+          <tbody>
+            ${bodyRows}
+            <tr class="tot-row">
+              <td class="left">Total Excluded</td>
+              <td>${fmtCount(totalExcl)}</td>
+              <td>${(totalExcl > 0 ? 100.0 : 0.0).toFixed(1)}%</td>
+              <td>${t.exclusion_rate_pct.toFixed(2)}%</td>
+              <td>${baseSum.toFixed(1)}%</td>
+              ${cmpTotalCells}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="excl-footnote">Illustrative synthetic-data estimate (zero PII). Cause counts sum exactly to total excluded (zero double-counting). Base rates are scaled by state digital-ID gap, rural/urban, and income risk ÷ ${EXCLUSION_RISK_REF.toFixed(2)} × overall barrier (${res.scheme.barrier.toFixed(1)}×).</div>
   `;
 }
 
@@ -1929,12 +2201,24 @@ function showMapTooltip(e, row, dRow) {
   const deltaHtml = dRow ? `
     <div class="tt-row" style="margin-top:4px;border-top:1px solid rgba(255,255,255,0.15);padding-top:3px;"><span>Δ Beneficiaries (B−A)</span><b>${fmtCount(dRow.delta_beneficiaries, true)}</b></div>
     <div class="tt-row"><span>Δ Gross Cost (B−A)</span><b>${fmtCr(dRow.delta_gross_cr, true)}</b></div>` : "";
+  const topEntry = row.excluded > 0
+    ? [
+        { short:"Missing doc", v: row.excl_doc },
+        { short:"Failed auth", v: row.excl_auth },
+        { short:"Dormant / unbanked", v: row.excl_bank },
+        { short:"Distance / aware.", v: row.excl_dist }
+      ].reduce((a, b) => b.v > a.v ? b : a)
+    : null;
+  const topCauseRow = topEntry
+    ? `<div class="tt-row"><span>Top excl. cause</span><b>${topEntry.short} (${(topEntry.v / row.excluded * 100).toFixed(0)}%)</b></div>`
+    : "";
   tt.innerHTML = `
     <div class="tt-head"><span>${escHtml(row.name)}</span><span class="tt-tag">${row.type === "ut" ? "UT" : row.region}</span></div>
     <div class="tt-row"><span>Adults (illustrative)</span><b>${fmtCount(row.adult_scope)}</b></div>
     <div class="tt-row"><span>Eligible pool</span><b>${fmtCount(row.eligible)}</b></div>
     <div class="tt-row"><span>Beneficiaries</span><b>${fmtCount(row.beneficiaries)} (${row.coverage_pct.toFixed(1)}%)</b></div>
     <div class="tt-row"><span>Excluded eligible</span><b>${fmtCount(row.excluded)} (${row.exclusion_rate_pct.toFixed(1)}%)</b></div>
+    ${topCauseRow}
     <div class="tt-row"><span>Annual gross cost</span><b>${fmtCr(row.gross_cr)}</b></div>
     <div class="tt-row"><span>Est. leakage</span><b>${fmtCr(row.leakage_cr)} (${row.eff_leakage_pct.toFixed(1)}%)</b></div>
     ${deltaHtml}
@@ -2117,7 +2401,7 @@ function renderChart() {
     box.innerHTML = `
       <div style="display:flex;gap:6px;margin-bottom:6px;">
         <button id="sens-leak-btn" class="btn btn-xs ${app.sensLever === "leakage" ? "btn-gold" : "btn-outline"}" type="button">Leakage → Cost</button>
-        <button id="sens-bar-btn" class="btn btn-xs ${app.sensLever === "barrier" ? "btn-gold" : "btn-outline"}" type="button">e-KYC Barrier → Excluded</button>
+        <button id="sens-bar-btn" class="btn btn-xs ${app.sensLever === "barrier" ? "btn-gold" : "btn-outline"}" type="button">Overall Barrier → Excluded</button>
       </div>
       <svg width="100%" viewBox="0 0 430 212">
         <line x1="36" y1="175" x2="408" y2="175" stroke="#cbd5e1"/>
@@ -2260,6 +2544,35 @@ function buildBriefInnerHtml() {
       <div style="font-size:8.6px;color:#475569;margin-top:3px;">Overlap: Both A&amp;B = <b>${fmtCount(cmp.overlap.both)}</b> · A only = <b>${fmtCount(cmp.overlap.a_only)}</b> · B only = <b>${fmtCount(cmp.overlap.b_only)}</b> · Neither = <b>${fmtCount(cmp.overlap.neither)}</b>.</div>
     </div>` : "";
 
+  const exclCauses = res.exclusion_causes;
+  const exclTotal = t.excluded;
+  let cx = 0;
+  const exclStackSvg = exclTotal > 0
+    ? exclCauses.map(c => {
+        const w = (c.count / exclTotal) * 240;
+        const r = w > 0 ? `<rect x="${cx.toFixed(2)}" y="2" width="${w.toFixed(2)}" height="14" fill="${c.color}"/>` : "";
+        cx += w;
+        return r;
+      }).join("")
+    : `<rect x="0" y="2" width="240" height="14" rx="2" fill="#e2e8f0"/>`;
+  const causeMax = Math.max(1, ...exclCauses.map(c => c.count));
+  const exclBarsSvg = exclCauses.map((c, ci) => {
+    const cy = 24 + ci * 18;
+    const cw = c.count > 0 ? (c.count / causeMax) * 100 : 0;
+    return `<text x="0" y="${cy + 9}" font-size="8.3" fill="#1e293b">${escHtml(c.short)}</text>` +
+           `<rect x="88" y="${cy + 1}" width="100" height="9" rx="2" fill="#f1f5f9"/>` +
+           `<rect x="88" y="${cy + 1}" width="${cw.toFixed(1)}" height="9" rx="2" fill="${c.color}"/>` +
+           `<text x="193" y="${cy + 9}" font-size="8.2" fill="#334155">${c.share_of_excluded_pct.toFixed(1)}%</text>`;
+  }).join("");
+  const causeRowsHtml = exclCauses.map(c =>
+    `<tr><td><span style="display:inline-block;width:7px;height:7px;border-radius:2px;background:${c.color};margin-right:4px;vertical-align:middle;"></span>${escHtml(c.label)}</td>` +
+    `<td>${fmtCount(c.count)}</td><td>${c.share_of_excluded_pct.toFixed(1)}%</td><td>${c.share_of_eligible_pct.toFixed(2)}%</td><td>${c.rate_pct.toFixed(1)}%</td></tr>`
+  ).join("");
+  const causeBaseSum = exclCauses.reduce((a, c) => a + c.rate_pct, 0);
+  const topCause = exclTotal > 0 ? exclCauses.reduce((best, r) => r.count > best.count ? r : best, exclCauses[0]) : null;
+  const causeSub = topCause ? `${t.exclusion_rate_pct.toFixed(1)}% · Top: ${topCause.short}` : "0.0% excluded";
+  const exclRatesStr = `${s.excl_doc.toFixed(1)}/${s.excl_auth.toFixed(1)}/${s.excl_bank.toFixed(1)}/${s.excl_dist.toFixed(1)}%`;
+
   const rowsHtml = topStates.slice(0, 6).map(r =>
     `<tr><td>${r.code}</td><td>${escHtml(r.name)}</td><td>${fmtCount(r.beneficiaries)}</td><td>${fmtCount(r.excluded)}</td><td>${r.coverage_pct.toFixed(1)}%</td><td>${fmtCr(r.gross_cr)}</td><td>${r.eff_leakage_pct.toFixed(1)}%</td></tr>`
   ).join("");
@@ -2276,19 +2589,30 @@ function buildBriefInnerHtml() {
     <div class="bs-banner">⚠ ILLUSTRATIVE SIMULATION — Synthetic microdata only (zero PII). Not official Census, MoSPI, PLFS, SECC, or Government of India statistics.</div>
     <div class="bs-card">
       <h3>Scheme Design Parameters</h3>
-      <table><thead><tr><th>Target Group</th><th>Residence</th><th>Age Band</th><th>Benefit / Mo</th><th>Income Cap</th><th>Leakage</th><th>Admin</th><th>Barrier</th></tr></thead>
+      <table><thead><tr><th>Target Group</th><th>Residence</th><th>Age</th><th>Benefit/Mo</th><th>Income Cap</th><th>Leak</th><th>Admin</th><th>Excl. (D/A/B/Di)</th><th>Barrier</th></tr></thead>
       <tbody><tr>
         <td>${escHtml(GROUPS[s.group])}</td><td>${escHtml(s.residence)}</td><td>${s.min_age}–${s.max_age}</td>
         <td>${fmtINR(s.amount)}</td><td>${s.income_cap <= 0 ? "Universal" : fmtINR(s.income_cap)+"/mo"}</td>
-        <td>${s.leakage.toFixed(1)}%</td><td>${s.admin.toFixed(1)}%</td><td>${s.barrier.toFixed(1)}×</td>
+        <td>${s.leakage.toFixed(1)}%</td><td>${s.admin.toFixed(1)}%</td><td>${exclRatesStr}</td><td>${s.barrier.toFixed(1)}×</td>
       </tr></tbody></table>
     </div>
     <div class="bs-kpis">
+      <div class="bs-kpi warn"><div class="lbl">Excluded Eligible</div><div class="val">${fmtCount(t.excluded)}</div><div class="sub">${escHtml(causeSub)}</div></div>
       <div class="bs-kpi"><div class="lbl">Beneficiaries</div><div class="val">${fmtCount(t.beneficiaries)}</div><div class="sub">${t.coverage_pct.toFixed(1)}% of scope</div></div>
-      <div class="bs-kpi warn"><div class="lbl">Excluded Eligible</div><div class="val">${fmtCount(t.excluded)}</div><div class="sub">${t.exclusion_rate_pct.toFixed(1)}% Type I error</div></div>
       <div class="bs-kpi gold"><div class="lbl">Annual Gross Cost</div><div class="val">${fmtCrShort(t.gross_cr)}</div><div class="sub">${fmtCr(t.monthly_gross_cr)}/mo</div></div>
       <div class="bs-kpi warn"><div class="lbl">Leakage + Admin</div><div class="val">${fmtCrShort(t.leakage_cr + t.admin_cr)}</div><div class="sub">${t.delivery_efficiency_pct.toFixed(1)}% efficiency</div></div>
       <div class="bs-kpi"><div class="lbl">Bottom-40% Share</div><div class="val">${t.bottom40_share_pct.toFixed(1)}%</div><div class="sub">Q5 share: ${t.top20_share_pct.toFixed(1)}%</div></div>
+    </div>
+    <div class="bs-card">
+      <h3>Excluded Eligible by Cause (Mutually Exclusive — Zero Double-Counting)</h3>
+      <div class="bs-cause-grid">
+        <svg width="100%" viewBox="0 0 240 96" role="img" aria-label="Excluded eligible breakdown by cause">${exclStackSvg}${exclBarsSvg}</svg>
+        <table>
+          <thead><tr><th>Cause</th><th>Excluded</th><th>% Excl</th><th>% Elig</th><th>Base</th></tr></thead>
+          <tbody>${causeRowsHtml}<tr class="tot"><td>Total Excluded</td><td>${fmtCount(exclTotal)}</td><td>${(exclTotal > 0 ? 100.0 : 0.0).toFixed(1)}%</td><td>${t.exclusion_rate_pct.toFixed(2)}%</td><td>${causeBaseSum.toFixed(1)}%</td></tr></tbody>
+        </table>
+      </div>
+      <div style="font-size:8px;color:#475569;margin-top:3px;">Each excluded synthetic adult is assigned to exactly one cause lane; cause counts sum to total excluded. Rates scaled by illustrative state/rural/income risk ÷ ${EXCLUSION_RISK_REF.toFixed(2)} × barrier (${s.barrier.toFixed(1)}×).</div>
     </div>
     ${cmpBlock}
     <div class="bs-grid2">
@@ -2311,7 +2635,7 @@ function buildBriefInnerHtml() {
       <ul>${diagHtml}</ul>
     </div>
     <footer>
-      <div><b>Methodology:</b> Stratified synthetic adults (18–85) across 36 states &amp; UTs using deterministic Mulberry32 PRNG (exact parity with <code>uraikal.py</code>). Direct = Ben × Amt × 12; Leak = Direct × min(60%, base × state risk); Admin = (Direct + Leak) × admin%.</div>
+      <div><b>Methodology:</b> Stratified synthetic adults (18–85) across 36 states &amp; UTs using deterministic Mulberry32 PRNG (exact parity with <code>uraikal.py</code>). 4 mutually exclusive exclusion lanes scaled by state/rural/income risk ÷ ${EXCLUSION_RISK_REF.toFixed(2)} × barrier. Direct = Ben × Amt × 12; Leak = Direct × min(60%, base × state risk); Admin = (Direct + Leak) × admin%.</div>
       <div><b>Prior Art:</b> BharatSim (Ashoka University + Thoughtworks) for synthetic populations in India.<br><b>Engine:</b> Uraikal v${ENGINE_VERSION} · Offline zero-dependency.</div>
     </footer>
   `;
@@ -2342,14 +2666,14 @@ function downloadBriefHtml() {
   .bs-kpi.warn{border-top-color:#b91c1c;}.bs-kpi.gold{border-top-color:#b45309;}.lbl{font-size:8px;text-transform:uppercase;color:#475569;font-weight:700;}.val{font-size:14px;font-weight:800;}.sub{font-size:8px;color:#64748b;}
   .bs-card{border:1px solid #e2e8f0;border-radius:4px;padding:6px 8px;margin-bottom:7px;}h3{font-size:9.5px;text-transform:uppercase;margin:0 0 4px;border-bottom:1px solid #e2e8f0;padding-bottom:2px;}
   table{width:100%;border-collapse:collapse;font-size:9.2px;}th,td{padding:2.5px 4px;border-bottom:1px solid #e2e8f0;text-align:left;}th{background:#f8fafc;}
-  .bs-grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:7px;margin-bottom:7px;}ul{margin:3px 0 0 14px;padding:0;font-size:9.5px;}
+  .bs-grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:7px;margin-bottom:7px;}.bs-cause-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:9px;align-items:center;}tr.tot td{font-weight:700;background:#f8fafc;border-bottom:0;}ul{margin:3px 0 0 14px;padding:0;font-size:9.5px;}
   footer{border-top:1px solid #cbd5e1;padding-top:4px;font-size:8px;color:#475569;display:flex;justify-content:space-between;gap:10px;}
   .noprint{text-align:right;margin-bottom:8px;}@media print{.noprint{display:none;}body{padding:0;}}
   </style></head><body><div class="noprint"><button onclick="window.print()">Print / Save as PDF</button></div><div class="brief-sheet">${inner}</div></body></html>`;
   triggerDownload(`uraikal-brief-seed${app.seed}.html`, doc, "text/html;charset=utf-8");
 }
 function exportCsvFile() {
-  const fields = ["code","name","type","region","sample_n","illustrative_pop_m","adult_scope","eligible","beneficiaries","excluded","coverage_pct","exclusion_rate_pct","direct_cr","leakage_cr","admin_cr","gross_cr","eff_leakage_pct","leakage_share_of_gross_pct"];
+  const fields = ["code","name","type","region","sample_n","illustrative_pop_m","adult_scope","eligible","beneficiaries","excluded","excl_doc","excl_auth","excl_bank","excl_dist","excl_doc_pct_excl","excl_auth_pct_excl","excl_bank_pct_excl","excl_dist_pct_excl","excl_doc_pct_elig","excl_auth_pct_elig","excl_bank_pct_elig","excl_dist_pct_elig","coverage_pct","exclusion_rate_pct","direct_cr","leakage_cr","admin_cr","gross_cr","eff_leakage_pct","leakage_share_of_gross_pct"];
   const lines = [fields.join(",")];
   app.lastSingle.states.forEach(r => {
     lines.push(fields.map(k => {
@@ -2376,7 +2700,7 @@ function exportJsonFile() {
 }
 
 // Expose minimal read-only handle for automated parity verification
-window.__URAIKAL__ = { STATES, PRESETS, generatePopulation, evaluateScheme, compareSchemes, app };
+window.__URAIKAL__ = { STATES, PRESETS, EXCLUSION_CAUSES, EXCLUSION_RISK_REF, generatePopulation, evaluateScheme, compareSchemes, app };
 
 // Boot!
 initControls();

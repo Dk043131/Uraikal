@@ -17,10 +17,10 @@ assert(!/https?:\/\//.test(html.replace(/<!--[\s\S]*?-->/g, "")), "no external U
 // Evaluate core in this context and expose the functions under test.
 const api = new Function(
   core +
-    "\nreturn { STATES, PRESETS, GROUPS, clamp, normalizeScheme, generatePopulation," +
+    "\nreturn { STATES, PRESETS, GROUPS, EXCLUSION_CAUSES, clamp, normalizeScheme, generatePopulation," +
     " evaluateScheme, compareSchemes, fmtCount, fmtINR, fmtCr, fmtCrShort };"
 )();
-const { STATES, PRESETS, GROUPS, normalizeScheme, generatePopulation,
+const { STATES, PRESETS, GROUPS, EXCLUSION_CAUSES, normalizeScheme, generatePopulation,
         evaluateScheme, compareSchemes, fmtCount, fmtCr } = api;
 
 let passed = 0;
@@ -40,8 +40,14 @@ check("normalize clamps negative/huge/inverted/barrier", () => {
   assert.strictEqual(s.admin, 0);
 });
 check("normalize NaN/inf safe", () => {
-  const s = normalizeScheme({ amount: NaN, leakage: Infinity });
+  const s = normalizeScheme({ amount: NaN, leakage: Infinity, excl_doc: -5, excl_auth: 99, excl_bank: NaN, excl_dist: Infinity });
   assert(Number.isFinite(s.amount) && Number.isFinite(s.leakage));
+  assert.strictEqual(s.excl_doc, 0);
+  assert.strictEqual(s.excl_auth, 25);
+  assert.strictEqual(s.excl_bank, 0);
+  assert.strictEqual(s.excl_dist, 0);
+  const d = normalizeScheme({});
+  assert.deepStrictEqual([d.excl_doc, d.excl_auth, d.excl_bank, d.excl_dist], [5.0, 3.5, 3.5, 2.6]);
 });
 check("fmt NaN guards", () => {
   assert.strictEqual(fmtCount(NaN), "—");
@@ -50,9 +56,12 @@ check("fmt NaN guards", () => {
 });
 check("accessibility labels present", () => {
   for (const id of ["ctrl-preset", "ctrl-amount", "ctrl-cap", "ctrl-leakage",
-                    "ctrl-admin", "ctrl-barrier", "ctrl-state", "ctrl-min-age", "ctrl-max-age"]) {
+                    "ctrl-admin", "ctrl-barrier", "ctrl-excl-doc", "ctrl-excl-auth",
+                    "ctrl-excl-bank", "ctrl-excl-dist", "ctrl-state", "ctrl-min-age", "ctrl-max-age"]) {
     assert(new RegExp(`id="${id}"[^>]*aria-label=`).test(html), id + " has aria-label");
   }
+  assert(/id="excl-cause-card"/.test(html), "excl-cause-card container present");
+  assert(/aria-label="Excluded eligible breakdown chart by cause"/.test(html), "cause chart aria-label present");
 });
 
 const pop = generatePopulation(2026, 60000);
@@ -63,9 +72,63 @@ check("population 60,000 deterministic", () => {
 });
 check("default scheme exact numbers (Python parity)", () => {
   const res = evaluateScheme(pop, { ...PRESETS.women_farmers_dbt }, "ALL");
-  assert(Math.abs(res.totals.beneficiaries / 1e7 - 8.93) < 0.01, res.totals.beneficiaries);
-  assert(Math.abs(res.totals.excluded / 1e7 - 1.53) < 0.01, res.totals.excluded);
-  assert(Math.abs(res.totals.gross_cr - 243941) < 5, res.totals.gross_cr);
+  assert(Math.abs(res.totals.beneficiaries / 1e7 - 8.9325) < 0.005, res.totals.beneficiaries);
+  assert(Math.abs(res.totals.excluded / 1e7 - 1.5296) < 0.005, res.totals.excluded);
+  assert(Math.abs(res.totals.gross_cr - 243876) < 5, res.totals.gross_cr);
+  assert.strictEqual(EXCLUSION_CAUSES.length, 4);
+  const byKey = Object.fromEntries(res.exclusion_causes.map(c => [c.key, c]));
+  assert(Math.abs(byKey.doc.count / 1e7 - 0.5259) < 0.002, byKey.doc.count);
+  assert(Math.abs(byKey.auth.count / 1e7 - 0.3757) < 0.002, byKey.auth.count);
+  assert(Math.abs(byKey.bank.count / 1e7 - 0.3512) < 0.002, byKey.bank.count);
+  assert(Math.abs(byKey.dist.count / 1e7 - 0.2769) < 0.002, byKey.dist.count);
+});
+check("exclusion causes sum to total excluded across presets & states", () => {
+  for (const [name, preset] of Object.entries(PRESETS)) {
+    const res = evaluateScheme(pop, { ...preset }, "ALL");
+    const cSum = res.exclusion_causes.reduce((a, c) => a + c.count, 0);
+    assert(Math.abs(cSum - res.totals.excluded) < 1e-4, `${name}: ${cSum} vs ${res.totals.excluded}`);
+    assert(Math.abs(res.totals.beneficiaries + res.totals.excluded - res.totals.eligible) < 1e-4, name);
+    const pctExclSum = res.exclusion_causes.reduce((a, c) => a + c.share_of_excluded_pct, 0);
+    const pctEligSum = res.exclusion_causes.reduce((a, c) => a + c.share_of_eligible_pct, 0);
+    if (res.totals.excluded > 0) assert(Math.abs(pctExclSum - 100) < 1e-6, name);
+    assert(Math.abs(pctEligSum - res.totals.exclusion_rate_pct) < 1e-6, name);
+    for (const st of res.states) {
+      const sSum = st.excl_doc + st.excl_auth + st.excl_bank + st.excl_dist;
+      assert(Math.abs(sSum - st.excluded) < 1e-4, `${name}.${st.code}`);
+    }
+  }
+});
+check("each exclusion lever moves only its own cause", () => {
+  const base = { ...PRESETS.women_farmers_dbt };
+  const baseRes = evaluateScheme(pop, base, "ALL");
+  const baseCounts = Object.fromEntries(baseRes.exclusion_causes.map(c => [c.field, c.count]));
+  const fields = ["excl_doc", "excl_auth", "excl_bank", "excl_dist"];
+  for (const field of fields) {
+    let prev = -1;
+    for (const rate of [0, 2, 10, 25]) {
+      const res = evaluateScheme(pop, { ...base, [field]: rate }, "ALL");
+      const counts = Object.fromEntries(res.exclusion_causes.map(c => [c.field, c.count]));
+      for (const other of fields) {
+        if (other !== field) assert.strictEqual(counts[other], baseCounts[other], `${field}=${rate} moved ${other}`);
+      }
+      if (rate === 0) assert.strictEqual(counts[field], 0, `${field}=0`);
+      assert(counts[field] >= prev, `${field} monotonic at ${rate}`);
+      prev = counts[field];
+      const total = fields.reduce((a, k) => a + counts[k], 0);
+      assert(Math.abs(total - res.totals.excluded) < 1e-4);
+    }
+    assert(prev > 0, `${field}=25 > 0`);
+  }
+});
+check("zero exclusion produces zero NaN", () => {
+  const res = evaluateScheme(pop, { ...PRESETS.women_farmers_dbt, excl_doc: 0, excl_auth: 0, excl_bank: 0, excl_dist: 0 }, "ALL");
+  assert.strictEqual(res.totals.excluded, 0);
+  assert.strictEqual(res.totals.exclusion_rate_pct, 0);
+  for (const c of res.exclusion_causes) {
+    assert.strictEqual(c.count, 0);
+    assert.strictEqual(c.share_of_excluded_pct, 0);
+    assert.strictEqual(c.share_of_eligible_pct, 0);
+  }
 });
 check("all presets finite", () => {
   for (const [name, preset] of Object.entries(PRESETS)) {
@@ -90,8 +153,16 @@ check("unknown state throws, valid state works", () => {
 });
 check("compare identical + different", () => {
   const a = { ...PRESETS.women_farmers_dbt };
-  assert(compareSchemes(pop, a, { ...a }, "ALL"));
-  assert(compareSchemes(pop, a, { ...PRESETS.universal_farmers }, "ALL"));
+  const same = compareSchemes(pop, a, { ...a }, "ALL");
+  assert(same);
+  for (const k of ["excl_doc", "excl_auth", "excl_bank", "excl_dist"]) {
+    assert.strictEqual(same.deltas[k], 0);
+  }
+  const diff = compareSchemes(pop, a, { ...PRESETS.universal_farmers }, "ALL");
+  assert(diff);
+  for (const k of ["excl_doc", "excl_auth", "excl_bank", "excl_dist"]) {
+    assert(Math.abs(diff.deltas[k] - (diff.b.totals[k] - diff.a.totals[k])) < 1e-4);
+  }
 });
 
 console.log(`\nAll ${passed} dashboard checks passed.`);

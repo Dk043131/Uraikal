@@ -112,6 +112,10 @@ PRESETS: Dict[str, Dict[str, Any]] = {
         "leakage": 10.0,
         "admin": 3.0,
         "barrier": 1.0,
+        "excl_doc": 5.0,
+        "excl_auth": 3.5,
+        "excl_bank": 3.5,
+        "excl_dist": 2.6,
         "note": "Illustrative rural women cultivator monthly cash transfer archetype.",
     },
     "universal_farmers": {
@@ -125,6 +129,10 @@ PRESETS: Dict[str, Dict[str, Any]] = {
         "leakage": 12.0,
         "admin": 3.5,
         "barrier": 1.0,
+        "excl_doc": 5.0,
+        "excl_auth": 3.5,
+        "excl_bank": 3.5,
+        "excl_dist": 2.6,
         "note": "Illustrative flat income support archetype (no income ceiling).",
     },
     "old_age_pension": {
@@ -138,6 +146,10 @@ PRESETS: Dict[str, Dict[str, Any]] = {
         "leakage": 9.0,
         "admin": 2.5,
         "barrier": 1.0,
+        "excl_doc": 5.0,
+        "excl_auth": 3.5,
+        "excl_bank": 3.5,
+        "excl_dist": 2.6,
         "note": "Illustrative targeted senior-citizen pension archetype.",
     },
     "youth_stipend": {
@@ -151,6 +163,10 @@ PRESETS: Dict[str, Dict[str, Any]] = {
         "leakage": 8.0,
         "admin": 4.0,
         "barrier": 1.0,
+        "excl_doc": 5.0,
+        "excl_auth": 3.5,
+        "excl_bank": 3.5,
+        "excl_dist": 2.6,
         "note": "Illustrative higher-ed / skilling youth stipend archetype.",
     },
     "women_basic": {
@@ -164,6 +180,10 @@ PRESETS: Dict[str, Dict[str, Any]] = {
         "leakage": 10.0,
         "admin": 3.0,
         "barrier": 1.0,
+        "excl_doc": 5.0,
+        "excl_auth": 3.5,
+        "excl_bank": 3.5,
+        "excl_dist": 2.6,
         "note": "Illustrative means-tested women's monthly transfer archetype.",
     },
     "targeted_ubi": {
@@ -177,9 +197,27 @@ PRESETS: Dict[str, Dict[str, Any]] = {
         "leakage": 11.0,
         "admin": 3.5,
         "barrier": 1.0,
+        "excl_doc": 5.0,
+        "excl_auth": 3.5,
+        "excl_bank": 3.5,
+        "excl_dist": 2.6,
         "note": "Illustrative low-income adult guaranteed floor archetype.",
     },
 }
+
+# Mutually exclusive exclusion-by-cause definitions (4 equal fixed lanes derived
+# from each agent's latent barrier_u so each lever moves ONLY its own cause and
+# cause counts sum exactly to total excluded with zero double-counting).
+# Per-cause baseline rates (%) are scaled by state/rural/income risk relative to
+# EXCLUSION_RISK_REF (0.15) and by the global barrier multiplier.
+EXCLUSION_RISK_REF = 0.15
+EXCLUSION_MAX_CAUSE_PCT = 25.0
+EXCLUSION_CAUSES: List[Dict[str, Any]] = [
+    {"key": "doc", "field": "excl_doc", "label": "Missing document", "short": "Missing doc", "default": 5.0, "color": "#b91c1c"},
+    {"key": "auth", "field": "excl_auth", "label": "Failed authentication", "short": "Failed auth", "default": 3.5, "color": "#d97706"},
+    {"key": "bank", "field": "excl_bank", "label": "Dormant / unbanked account", "short": "Dormant / unbanked", "default": 3.5, "color": "#4338ca"},
+    {"key": "dist", "field": "excl_dist", "label": "Distance / awareness", "short": "Distance / aware.", "default": 2.6, "color": "#0f766e"},
+]
 
 
 def clamp(v: float, lo: float, hi: float) -> float:
@@ -377,6 +415,10 @@ def normalize_scheme(raw: Dict[str, Any]) -> Dict[str, Any]:
         "leakage": float(clamp(float(raw.get("leakage", 10.0)), 0.0, 50.0)),
         "admin": float(clamp(float(raw.get("admin", 3.0)), 0.0, 25.0)),
         "barrier": float(clamp(float(raw.get("barrier", 1.0)), 0.0, 2.5)),
+        "excl_doc": float(clamp(float(5.0 if raw.get("excl_doc") is None else raw.get("excl_doc")), 0.0, EXCLUSION_MAX_CAUSE_PCT)),
+        "excl_auth": float(clamp(float(3.5 if raw.get("excl_auth") is None else raw.get("excl_auth")), 0.0, EXCLUSION_MAX_CAUSE_PCT)),
+        "excl_bank": float(clamp(float(3.5 if raw.get("excl_bank") is None else raw.get("excl_bank")), 0.0, EXCLUSION_MAX_CAUSE_PCT)),
+        "excl_dist": float(clamp(float(2.6 if raw.get("excl_dist") is None else raw.get("excl_dist")), 0.0, EXCLUSION_MAX_CAUSE_PCT)),
     }
 
 
@@ -423,6 +465,13 @@ def evaluate_scheme(
     leak_base = scheme["leakage"] / 100.0
     admin_rate = scheme["admin"] / 100.0
     barrier_mult = scheme["barrier"]
+    cause_rates = [
+        scheme["excl_doc"] / 100.0,
+        scheme["excl_auth"] / 100.0,
+        scheme["excl_bank"] / 100.0,
+        scheme["excl_dist"] / 100.0,
+    ]
+    n_causes = len(EXCLUSION_CAUSES)
 
     n_states = len(STATES)
     st_sample = [0] * n_states
@@ -430,6 +479,7 @@ def evaluate_scheme(
     st_elig = [0.0] * n_states
     st_ben = [0.0] * n_states
     st_excl = [0.0] * n_states
+    st_excl_c = [[0.0] * n_causes for _ in range(n_states)]
     st_direct = [0.0] * n_states  # rupees
     st_leak = [0.0] * n_states    # rupees
     st_admin = [0.0] * n_states   # rupees
@@ -437,6 +487,7 @@ def evaluate_scheme(
     q_ben = [0.0] * 5
     q_elig = [0.0] * 5
     q_direct = [0.0] * 5
+    total_excl_c = [0.0] * n_causes
 
     state_eff_leak = [clamp(leak_base * s["leakageRisk"], 0.0, 0.60) for s in STATES]
 
@@ -494,17 +545,23 @@ def evaluate_scheme(
         total_elig += w
 
         s = STATES[si]
-        excl_prob = clamp(
+        risk_scale = (
             s["digitalIdGap"]
             * (1.25 if is_rural else 0.72)
             * (1.20 if qi <= 1 else 0.85)
-            * barrier_mult,
-            0.0,
-            0.65,
-        )
-        if b_arr[i] < excl_prob:
+            / EXCLUSION_RISK_REF
+        ) * barrier_mult
+        bu = b_arr[i]
+        lane = int(math.floor(bu * 4.0))
+        if lane > 3:
+            lane = 3
+        lane_u = bu * 4.0 - lane
+        p_cause = clamp(cause_rates[lane] * risk_scale, 0.0, 0.25)
+        if lane_u < 4.0 * p_cause:
             st_excl[si] += w
+            st_excl_c[si][lane] += w
             total_excl += w
+            total_excl_c[lane] += w
         else:
             st_ben[si] += w
             q_ben[qi] += w
@@ -530,6 +587,9 @@ def evaluate_scheme(
         if filter_idx != -1 and si != filter_idx:
             continue
         gross_s = st_direct[si] + st_leak[si] + st_admin[si]
+        excl_s = st_excl[si]
+        elig_s = st_elig[si]
+        sc_causes = st_excl_c[si]
         per_state.append({
             "code": s["code"],
             "name": s["name"],
@@ -538,11 +598,23 @@ def evaluate_scheme(
             "sample_n": st_sample[si],
             "illustrative_pop_m": s["popM"],
             "adult_scope": st_scope[si],
-            "eligible": st_elig[si],
+            "eligible": elig_s,
             "beneficiaries": st_ben[si],
-            "excluded": st_excl[si],
+            "excluded": excl_s,
+            "excl_doc": sc_causes[0],
+            "excl_auth": sc_causes[1],
+            "excl_bank": sc_causes[2],
+            "excl_dist": sc_causes[3],
+            "excl_doc_pct_excl": (sc_causes[0] / excl_s * 100.0) if excl_s > 0 else 0.0,
+            "excl_auth_pct_excl": (sc_causes[1] / excl_s * 100.0) if excl_s > 0 else 0.0,
+            "excl_bank_pct_excl": (sc_causes[2] / excl_s * 100.0) if excl_s > 0 else 0.0,
+            "excl_dist_pct_excl": (sc_causes[3] / excl_s * 100.0) if excl_s > 0 else 0.0,
+            "excl_doc_pct_elig": (sc_causes[0] / elig_s * 100.0) if elig_s > 0 else 0.0,
+            "excl_auth_pct_elig": (sc_causes[1] / elig_s * 100.0) if elig_s > 0 else 0.0,
+            "excl_bank_pct_elig": (sc_causes[2] / elig_s * 100.0) if elig_s > 0 else 0.0,
+            "excl_dist_pct_elig": (sc_causes[3] / elig_s * 100.0) if elig_s > 0 else 0.0,
             "coverage_pct": (st_ben[si] / st_scope[si] * 100.0) if st_scope[si] > 0 else 0.0,
-            "exclusion_rate_pct": (st_excl[si] / st_elig[si] * 100.0) if st_elig[si] > 0 else 0.0,
+            "exclusion_rate_pct": (excl_s / elig_s * 100.0) if elig_s > 0 else 0.0,
             "direct_cr": st_direct[si] / cr,
             "leakage_cr": st_leak[si] / cr,
             "admin_cr": st_admin[si] / cr,
@@ -560,19 +632,40 @@ def evaluate_scheme(
     cov_pct = (total_ben / total_scope * 100.0) if total_scope > 0 else 0.0
     cost_per_ben_yr = (total_gross / total_ben) if total_ben > 0 else 0.0
 
+    exclusion_causes: List[Dict[str, Any]] = [
+        {
+            "key": c["key"],
+            "field": c["field"],
+            "label": c["label"],
+            "short": c["short"],
+            "color": c["color"],
+            "rate_pct": scheme[c["field"]],
+            "count": total_excl_c[ci],
+            "share_of_excluded_pct": (total_excl_c[ci] / total_excl * 100.0) if total_excl > 0 else 0.0,
+            "share_of_eligible_pct": (total_excl_c[ci] / total_elig * 100.0) if total_elig > 0 else 0.0,
+        }
+        for ci, c in enumerate(EXCLUSION_CAUSES)
+    ]
+    top_cause = max(exclusion_causes, key=lambda r: r["count"]) if total_excl > 0 else None
+    top_cause_note = (
+        f", led by {top_cause['label']} ({format_indian_count(top_cause['count'])}, {top_cause['share_of_excluded_pct']:.1f}% of excluded)"
+        if top_cause is not None
+        else ""
+    )
+
     # Diagnostics (deterministic rule-based policy insights)
     diagnostics: List[Dict[str, str]] = []
     if excl_rate_pct >= 12.0:
         diagnostics.append({
             "level": "warn",
             "title": "High exclusion risk (Type I error)",
-            "text": f"Access/e-KYC barriers exclude {excl_rate_pct:.1f}% of eligible adults ({format_indian_count(total_excl)}). Halving friction would widen coverage substantially without changing eligibility rules.",
+            "text": f"Access/e-KYC barriers exclude {excl_rate_pct:.1f}% of eligible adults ({format_indian_count(total_excl)}){top_cause_note}. Halving friction would widen coverage substantially without changing eligibility rules.",
         })
     elif total_elig > 0:
         diagnostics.append({
             "level": "ok",
             "title": "Moderate exclusion friction",
-            "text": f"Estimated exclusion error is {excl_rate_pct:.1f}% of eligible adults ({format_indian_count(total_excl)}). Targeted assisted enrolment can still capture last-mile households.",
+            "text": f"Estimated exclusion error is {excl_rate_pct:.1f}% of eligible adults ({format_indian_count(total_excl)}){top_cause_note}. Targeted assisted enrolment can still capture last-mile households.",
         })
     if total_gross > 0 and eff_leak_of_direct_pct >= 9.0:
         extra_ben = (total_leak * 0.5) / (scheme["amount"] * 12.0) if scheme["amount"] > 0 else 0.0
@@ -620,6 +713,10 @@ def evaluate_scheme(
             "eligible": total_elig,
             "beneficiaries": total_ben,
             "excluded": total_excl,
+            "excl_doc": total_excl_c[0],
+            "excl_auth": total_excl_c[1],
+            "excl_bank": total_excl_c[2],
+            "excl_dist": total_excl_c[3],
             "coverage_pct": cov_pct,
             "exclusion_rate_pct": excl_rate_pct,
             "direct_cr": total_direct / cr,
@@ -635,6 +732,7 @@ def evaluate_scheme(
             "bottom40_share_pct": bottom40_share_pct,
             "top20_share_pct": top20_share_pct,
         },
+        "exclusion_causes": exclusion_causes,
         "quintiles": [
             {
                 "label": ["Q1 Poorest", "Q2 Lower", "Q3 Middle", "Q4 Upper", "Q5 Richest"][qi],
@@ -694,6 +792,10 @@ def compare_schemes(
     deltas = {
         "beneficiaries": tb["beneficiaries"] - ta["beneficiaries"],
         "excluded": tb["excluded"] - ta["excluded"],
+        "excl_doc": tb["excl_doc"] - ta["excl_doc"],
+        "excl_auth": tb["excl_auth"] - ta["excl_auth"],
+        "excl_bank": tb["excl_bank"] - ta["excl_bank"],
+        "excl_dist": tb["excl_dist"] - ta["excl_dist"],
         "gross_cr": tb["gross_cr"] - ta["gross_cr"],
         "direct_cr": tb["direct_cr"] - ta["direct_cr"],
         "leakage_cr": tb["leakage_cr"] - ta["leakage_cr"],
@@ -766,6 +868,7 @@ def format_scheme_summary(s: Dict[str, Any]) -> str:
     return (
         f"{GROUPS[s['group']]} | {s['residence'].capitalize()} | Age {s['min_age']}-{s['max_age']} | "
         f"₹{s['amount']:,.0f}/mo | Cap: {cap} | Leak: {s['leakage']:.1f}% | Admin: {s['admin']:.1f}% | "
+        f"Excl(D/A/B/Di): {s['excl_doc']:.1f}/{s['excl_auth']:.1f}/{s['excl_bank']:.1f}/{s['excl_dist']:.1f}% | "
         f"Barrier: {s['barrier']:.1f}x"
     )
 
@@ -791,6 +894,23 @@ def render_text_single(res: Dict[str, Any], show_all_states: bool = False) -> st
         f"    -> Est. Leakage         : {format_inr_cr(t['leakage_cr'])}  ({t['leakage_share_of_gross_pct']:.1f}% of gross)",
         f"    -> Admin Overhead       : {format_inr_cr(t['admin_cr'])}  ({t['admin_share_of_gross_pct']:.1f}% of gross)",
         f"  Bottom-40% Benefit Share  : {t['bottom40_share_pct']:.1f}%  |  Top-20% (Q5): {t['top20_share_pct']:.1f}%",
+        "-" * 78,
+        "Excluded Eligible by Cause (mutually exclusive — zero double-counting):",
+        f"  {'Cause':<28} {'Excluded':>10} {'% of Excl':>10} {'% of Elig':>10}  {'Base':>6}",
+    ]
+    for c in res["exclusion_causes"]:
+        bar = "#" * int(round(c["share_of_excluded_pct"] / 4.0))
+        lines.append(
+            f"  {c['label']:<28} {format_indian_count(c['count']):>10} "
+            f"{c['share_of_excluded_pct']:9.1f}% {c['share_of_eligible_pct']:9.2f}%  "
+            f"{c['rate_pct']:5.1f}%  {bar}"
+        )
+    lines.append(
+        f"  {'Total Excluded':<28} {format_indian_count(t['excluded']):>10} "
+        f"{(100.0 if t['excluded'] > 0 else 0.0):9.1f}% {t['exclusion_rate_pct']:9.2f}%  "
+        f"{sum(c['rate_pct'] for c in res['exclusion_causes']):5.1f}%"
+    )
+    lines += [
         "-" * 78,
         "Income Quintile Incidence (direct transfers):",
     ]
@@ -850,6 +970,17 @@ def render_text_compare(cmp_data: Dict[str, Any]) -> str:
         f"  {'Bottom-40% Benefit Share':<28} {ta['bottom40_share_pct']:15.1f}% {tb['bottom40_share_pct']:15.1f}% {d['bottom40_share_pp']:+16.1f}pp",
         f"  {'Delivery Efficiency':<28} {ta['delivery_efficiency_pct']:15.1f}% {tb['delivery_efficiency_pct']:15.1f}% {d['delivery_efficiency_pp']:+16.1f}pp",
         "-" * 84,
+        "Excluded Eligible by Cause (mutually exclusive — A vs B):",
+        f"  {'Cause':<28} {'Scheme A':>16} {'Scheme B':>16} {'Delta (B-A)':>18}",
+    ]
+    for ca, cb in zip(ra["exclusion_causes"], rb["exclusion_causes"]):
+        lines.append(
+            f"  {ca['label']:<28} {format_indian_count(ca['count']):>16} "
+            f"{format_indian_count(cb['count']):>16} {format_indian_count(cb['count'] - ca['count']):>18}"
+        )
+    lines += [
+        f"  {'Total Excluded':<28} {format_indian_count(ta['excluded']):>16} {format_indian_count(tb['excluded']):>16} {format_indian_count(d['excluded']):>18}",
+        "-" * 84,
         "Counterfactual Overlap (exact same synthetic adults):",
         f"  Covered by Both A & B : {format_indian_count(ov['both'])}",
         f"  Scheme A Only (lose)  : {format_indian_count(ov['a_only'])}",
@@ -866,6 +997,9 @@ def export_csv(res: Dict[str, Any], path: str) -> None:
     fields = [
         "code", "name", "type", "region", "sample_n", "illustrative_pop_m",
         "adult_scope", "eligible", "beneficiaries", "excluded",
+        "excl_doc", "excl_auth", "excl_bank", "excl_dist",
+        "excl_doc_pct_excl", "excl_auth_pct_excl", "excl_bank_pct_excl", "excl_dist_pct_excl",
+        "excl_doc_pct_elig", "excl_auth_pct_elig", "excl_bank_pct_elig", "excl_dist_pct_elig",
         "coverage_pct", "exclusion_rate_pct", "direct_cr", "leakage_cr",
         "admin_cr", "gross_cr", "eff_leakage_pct", "leakage_share_of_gross_pct",
     ]
@@ -930,6 +1064,44 @@ def render_policy_brief_html(res: Dict[str, Any], cmp_data: Optional[Dict[str, A
           <p class="small">Counterfactual overlap: Both A&amp;B = <b>{esc(format_indian_count(ov['both']))}</b> · A only = <b>{esc(format_indian_count(ov['a_only']))}</b> · B only = <b>{esc(format_indian_count(ov['b_only']))}</b> · Neither = <b>{esc(format_indian_count(ov['neither']))}</b>.</p>
         </section>"""
 
+    excl_causes = res["exclusion_causes"]
+    excl_total = t["excluded"]
+    excl_stacked_svg = []
+    cur_x = 0.0
+    for c in excl_causes:
+        seg_w = (c["count"] / excl_total * 240.0) if excl_total > 0 else 0.0
+        if seg_w > 0:
+            excl_stacked_svg.append(
+                f'<rect x="{cur_x:.2f}" y="2" width="{seg_w:.2f}" height="14" fill="{c["color"]}"/>'
+            )
+            cur_x += seg_w
+    if excl_total <= 0:
+        excl_stacked_svg.append('<rect x="0" y="2" width="240" height="14" rx="2" fill="#e2e8f0"/>')
+    cause_bar_max = max((c["count"] for c in excl_causes), default=1.0) or 1.0
+    cause_bars_svg = []
+    for ci, c in enumerate(excl_causes):
+        cy = 24 + ci * 18
+        cw = (c["count"] / cause_bar_max * 100.0) if c["count"] > 0 else 0.0
+        cause_bars_svg.append(
+            f'<text x="0" y="{cy + 9}" font-size="8.3" fill="#1e293b">{esc(c["short"])}</text>'
+            f'<rect x="88" y="{cy + 1}" width="100" height="9" rx="2" fill="#f1f5f9"/>'
+            f'<rect x="88" y="{cy + 1}" width="{cw:.1f}" height="9" rx="2" fill="{c["color"]}"/>'
+            f'<text x="193" y="{cy + 9}" font-size="8.2" fill="#334155">{c["share_of_excluded_pct"]:.1f}%</text>'
+        )
+    cause_rows_html = "".join(
+        f'<tr><td><span style="display:inline-block;width:7px;height:7px;border-radius:2px;background:{c["color"]};margin-right:4px;vertical-align:middle;"></span>{esc(c["label"])}</td>'
+        f'<td>{esc(format_indian_count(c["count"]))}</td>'
+        f'<td>{c["share_of_excluded_pct"]:.1f}%</td>'
+        f'<td>{c["share_of_eligible_pct"]:.2f}%</td>'
+        f'<td>{c["rate_pct"]:.1f}%</td></tr>'
+        for c in excl_causes
+    )
+    cause_total_pct = 100.0 if excl_total > 0 else 0.0
+    cause_base_sum = sum(c["rate_pct"] for c in excl_causes)
+    cause_top = max(excl_causes, key=lambda c: c["count"]) if excl_total > 0 else None
+    cause_sub = f"{t['exclusion_rate_pct']:.1f}% · Top: {cause_top['short']}" if cause_top else "0.0% excluded"
+    excl_rates_str = f"{s['excl_doc']:.1f}/{s['excl_auth']:.1f}/{s['excl_bank']:.1f}/{s['excl_dist']:.1f}%"
+
     diag_items = "".join(
         f'<li><b>{esc(d["title"])}:</b> {esc(d["text"])}</li>' for d in res["diagnostics"]
     )
@@ -962,12 +1134,14 @@ def render_policy_brief_html(res: Dict[str, Any], cmp_data: Optional[Dict[str, A
   .kpi .lbl {{ font-size: 8.5px; text-transform: uppercase; letter-spacing: .04em; color: #475569; }}
   .kpi .val {{ font-size: 15px; font-weight: 700; margin: 2px 0; font-variant-numeric: tabular-nums; }}
   .kpi .sub {{ font-size: 8.5px; color: #64748b; }}
-  .grid2 {{ display: grid; grid-template-columns: 1.25fr 1fr; gap: 9px; margin-bottom: 9px; }}
-  .card {{ border: 1px solid #e2e8f0; border-radius: 4px; padding: 7px 9px; margin-bottom: 8px; }}
-  h2 {{ font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #0f1b2d; margin: 0 0 5px; border-bottom: 1px solid #e2e8f0; padding-bottom: 3px; }}
-  table {{ width: 100%; border-collapse: collapse; font-size: 9.5px; font-variant-numeric: tabular-nums; }}
-  th, td {{ padding: 3px 5px; border-bottom: 1px solid #e2e8f0; text-align: left; }}
+  .grid2 {{ display: grid; grid-template-columns: 1.25fr 1fr; gap: 7px; margin-bottom: 6px; }}
+  .cause-grid {{ display: grid; grid-template-columns: 1fr 1.35fr; gap: 9px; align-items: center; }}
+  .card {{ border: 1px solid #e2e8f0; border-radius: 4px; padding: 5.5px 8px; margin-bottom: 6px; }}
+  h2 {{ font-size: 9.5px; text-transform: uppercase; letter-spacing: .05em; color: #0f1b2d; margin: 0 0 4px; border-bottom: 1px solid #e2e8f0; padding-bottom: 2px; }}
+  table {{ width: 100%; border-collapse: collapse; font-size: 8.9px; font-variant-numeric: tabular-nums; }}
+  th, td {{ padding: 2.2px 4px; border-bottom: 1px solid #e2e8f0; text-align: left; }}
   th {{ background: #f8fafc; font-weight: 600; }}
+  tr.tot td {{ font-weight: 700; background: #f8fafc; border-bottom: 0; }}
   ul {{ margin: 4px 0 0 15px; padding: 0; font-size: 10px; }}
   li {{ margin-bottom: 2.5px; }}
   .small {{ font-size: 9px; color: #475569; margin: 4px 0 0; }}
@@ -990,19 +1164,30 @@ def render_policy_brief_html(res: Dict[str, Any], cmp_data: Optional[Dict[str, A
 <div class="card">
   <h2>Scheme Parameters</h2>
   <table><tr>
-    <th>Target Group</th><th>Residence</th><th>Age Band</th><th>Benefit / Mo</th><th>Income Cap</th><th>Leakage</th><th>Admin</th><th>Barrier</th>
+    <th>Target Group</th><th>Residence</th><th>Age</th><th>Benefit/Mo</th><th>Income Cap</th><th>Leak</th><th>Admin</th><th>Excl. (D/A/B/Di)</th><th>Barrier</th>
   </tr><tr>
     <td>{esc(GROUPS[s['group']])}</td><td>{esc(s['residence'].capitalize())}</td><td>{s['min_age']}–{s['max_age']}</td>
     <td>₹{s['amount']:,.0f}</td><td>{'Universal' if s['income_cap'] <= 0 else f"₹{s['income_cap']:,}/mo"}</td>
-    <td>{s['leakage']:.1f}%</td><td>{s['admin']:.1f}%</td><td>{s['barrier']:.1f}×</td>
+    <td>{s['leakage']:.1f}%</td><td>{s['admin']:.1f}%</td><td>{excl_rates_str}</td><td>{s['barrier']:.1f}×</td>
   </tr></table>
 </div>
 <div class="kpis">
+  <div class="kpi warn"><div class="lbl">Excluded Eligible</div><div class="val">{esc(format_indian_count(t['excluded']))}</div><div class="sub">{esc(cause_sub)}</div></div>
   <div class="kpi"><div class="lbl">Beneficiaries</div><div class="val">{esc(format_indian_count(t['beneficiaries']))}</div><div class="sub">{t['coverage_pct']:.1f}% of scope</div></div>
-  <div class="kpi warn"><div class="lbl">Excluded Eligible</div><div class="val">{esc(format_indian_count(t['excluded']))}</div><div class="sub">{t['exclusion_rate_pct']:.1f}% Type I error</div></div>
   <div class="kpi gold"><div class="lbl">Annual Gross Cost</div><div class="val">{esc(format_inr_cr(t['gross_cr']))}</div><div class="sub">{esc(format_inr_cr(t['monthly_gross_cr']))}/mo</div></div>
   <div class="kpi warn"><div class="lbl">Leakage + Admin</div><div class="val">{esc(format_inr_cr(t['leakage_cr'] + t['admin_cr']))}</div><div class="sub">{t['delivery_efficiency_pct']:.1f}% net efficiency</div></div>
   <div class="kpi"><div class="lbl">Bottom-40% Share</div><div class="val">{t['bottom40_share_pct']:.1f}%</div><div class="sub">Q5 share: {t['top20_share_pct']:.1f}%</div></div>
+</div>
+<div class="card">
+  <h2>Excluded Eligible by Cause (Mutually Exclusive — Zero Double-Counting)</h2>
+  <div class="cause-grid">
+    <svg width="100%" viewBox="0 0 240 96" role="img" aria-label="Excluded eligible breakdown by cause">{''.join(excl_stacked_svg)}{''.join(cause_bars_svg)}</svg>
+    <table>
+      <thead><tr><th>Cause</th><th>Excluded</th><th>% Excl</th><th>% Elig</th><th>Base</th></tr></thead>
+      <tbody>{cause_rows_html}<tr class="tot"><td>Total Excluded</td><td>{esc(format_indian_count(excl_total))}</td><td>{cause_total_pct:.1f}%</td><td>{t['exclusion_rate_pct']:.2f}%</td><td>{cause_base_sum:.1f}%</td></tr></tbody>
+    </table>
+  </div>
+  <p class="small">Each excluded synthetic adult is assigned to exactly one cause lane; cause counts sum to total excluded. Rates scaled by illustrative state/rural/income risk ÷ {EXCLUSION_RISK_REF:.2f} × barrier ({s['barrier']:.1f}×).</p>
 </div>
 {compare_block}
 <div class="grid2">
@@ -1027,7 +1212,7 @@ def render_policy_brief_html(res: Dict[str, Any], cmp_data: Optional[Dict[str, A
   <ul>{diag_items}</ul>
 </div>
 <footer>
-  <div><b>Methodology:</b> Stratified synthetic adults (18–85) across 36 Indian states &amp; UTs using deterministic Mulberry32 PRNG. Direct = Beneficiaries × Amount × 12; Leakage = Direct × min(0.60, base × state risk); Admin = (Direct + Leakage) × admin%.</div>
+  <div><b>Methodology:</b> Stratified synthetic adults (18–85) across 36 Indian states &amp; UTs using deterministic Mulberry32 PRNG. 4 mutually exclusive exclusion lanes scaled by state/rural/income risk ÷ {EXCLUSION_RISK_REF:.2f} × barrier. Direct = Beneficiaries × Amount × 12; Leakage = Direct × min(0.60, base × state risk); Admin = (Direct + Leakage) × admin%.</div>
   <div><b>Prior Art Credit:</b> BharatSim (Ashoka University + Thoughtworks) for synthetic populations in India.<br><b>Engine:</b> Uraikal v{ENGINE_VERSION} · Offline zero-dependency.</div>
 </footer>
 </body></html>"""
@@ -1048,7 +1233,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--max-age", type=int, help="Maximum age (18-85) for Scheme A")
     p.add_argument("--leakage", type=float, help="National baseline leakage %% for Scheme A")
     p.add_argument("--admin", type=float, help="Admin overhead %% for Scheme A")
-    p.add_argument("--barrier", type=float, help="Access/e-KYC barrier multiplier (0.0-2.5, default 1.0)")
+    p.add_argument("--barrier", type=float, help="Overall access/e-KYC barrier multiplier scaling all 4 causes (0.0-2.5, default 1.0)")
+    p.add_argument("--excl-doc", type=float, help="Missing document exclusion rate %% (0-25, default 5.0)")
+    p.add_argument("--excl-auth", type=float, help="Failed authentication exclusion rate %% (0-25, default 3.5)")
+    p.add_argument("--excl-bank", type=float, help="Dormant / unbanked account exclusion rate %% (0-25, default 3.5)")
+    p.add_argument("--excl-dist", type=float, help="Distance / awareness exclusion rate %% (0-25, default 2.6)")
 
     p.add_argument("--compare-preset", choices=list(PRESETS), help="Enable A vs B comparison using this Scheme B preset")
     p.add_argument("--b-name", help="Custom name for Scheme B")
@@ -1061,6 +1250,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--b-leakage", type=float)
     p.add_argument("--b-admin", type=float)
     p.add_argument("--b-barrier", type=float)
+    p.add_argument("--b-excl-doc", type=float)
+    p.add_argument("--b-excl-auth", type=float)
+    p.add_argument("--b-excl-bank", type=float)
+    p.add_argument("--b-excl-dist", type=float)
 
     p.add_argument("--state", default="ALL", help="2-letter state/UT code or ALL (default: ALL)")
     p.add_argument("--seed", type=int, default=DEFAULT_SEED, help=f"Deterministic seed (default: {DEFAULT_SEED})")
@@ -1074,9 +1267,15 @@ def build_parser() -> argparse.ArgumentParser:
     return p
 
 
+_SCHEME_KEYS = (
+    "name", "group", "amount", "income_cap", "residence", "min_age", "max_age",
+    "leakage", "admin", "barrier", "excl_doc", "excl_auth", "excl_bank", "excl_dist",
+)
+
+
 def _apply_overrides(base: Dict[str, Any], args: argparse.Namespace, prefix: str = "") -> Dict[str, Any]:
     s = dict(base)
-    for key in ("name", "group", "amount", "income_cap", "residence", "min_age", "max_age", "leakage", "admin", "barrier"):
+    for key in _SCHEME_KEYS:
         val = getattr(args, f"{prefix}{key}", None)
         if val is not None:
             s[key] = val
@@ -1115,8 +1314,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     scheme_a = _apply_overrides(PRESETS[args.preset], args, prefix="")
 
     has_b = args.compare_preset is not None or any(
-        getattr(args, f"b_{k}", None) is not None
-        for k in ("name", "group", "amount", "income_cap", "residence", "min_age", "max_age", "leakage", "admin", "barrier")
+        getattr(args, f"b_{k}", None) is not None for k in _SCHEME_KEYS
     )
 
     try:
